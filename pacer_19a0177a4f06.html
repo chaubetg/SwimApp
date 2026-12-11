@@ -6145,6 +6145,7 @@ function tpAllCells(segs, stroke, pool, distance, splits, sex) {
       C('2nd 25', t[1], 'q2'), C('Last 50', t[2] + t[3], 'h2'),
       C('3rd 25', t[2], 'q3', false), C('Last 25', t[3], 'qL'), C('1st 75', t[0] + t[1] + t[2], 't1'),
       C('Last 75', t[1] + t[2] + t[3], 'tL', false),
+      C('25–75', t[1] + t[2], 'mid50', false),          // the middle 50: off the first wall, into the last
     ];
   }
   // 100 long course: two 50s. No race data for a 25 inside it, so none is offered.
@@ -6216,13 +6217,13 @@ function tpAllCells(segs, stroke, pool, distance, splits, sex) {
 // One key per section of the race. A cell shows when ANY of its keys is on; a key is on when
 // the coach has set it, and otherwise when the cell's own default says so. So with nothing
 // set, the table is exactly the default one.
-const TP_COL_KEYS = ['q1', 'q2', 'q3', 'qL', 'h1', 'h2', 'h3', 'h4', 't1', 'tL', 'c1', 'f125', 'f150', 'cL', 'mid', 'imp',
+const TP_COL_KEYS = ['q1', 'q2', 'q3', 'qL', 'h1', 'h2', 'h3', 'h4', 't1', 'tL', 'c1', 'f125', 'f150', 'cL', 'mid', 'mid50', 'imp',
   // 400 / 800 / 1500 and the 400 IM (2026-11-21)
   'dF50', 'dF100', 'dF200', 'dF250', 'dF300', 'dF325', 'dF350', 'dF375', 'dF400', 'dF500', 'dF600',
   'dM50', 'dM100', 'dM150', 'dM200', 'dM300', 'dM500', 'dL50', 'dL100', 'dL200', 'dL300', 'dL500',
   'iFly', 'iBk', 'iBr', 'iFr', 'iBkBr', 'iBrFr'];
 const TP_COL_LABEL = { q1: '1st 25', q2: '2nd 25', q3: '3rd 25', qL: 'Last 25', h1: '1st 50', h2: '2nd 50', h3: '3rd 50',
-  h4: 'Last 50', t1: '1st 75', tL: 'Last 75', c1: '1st 100', f125: '1st 125', f150: '1st 150', cL: 'Last 100', mid: '25–125', imp: 'IM pairs',
+  h4: 'Last 50', t1: '1st 75', tL: 'Last 75', c1: '1st 100', f125: '1st 125', f150: '1st 150', cL: 'Last 100', mid: '25–125', mid50: '25–75', imp: 'IM pairs',
   iFly: 'Fly 100', iBk: 'Back 100', iBr: 'Breast 100', iFr: 'Free 100', iBkBr: 'Bk+Br 200', iBrFr: 'Br+Fr 200' };
 ['50', '100', '200', '250', '300', '325', '350', '375', '400', '500', '600'].forEach((m) => { TP_COL_LABEL['dF' + m] = 'First ' + m; });
 ['50', '100', '150', '200', '300', '500'].forEach((m) => { TP_COL_LABEL['dM' + m] = 'Middle ' + m; });
@@ -6729,13 +6730,16 @@ function loadTsCols() {
     const o = JSON.parse(raw);
     if (o && o.src) Object.assign(state.tsForm.src, o.src);
     if (o && o.cols) state.tsForm.cols = o.cols;
+    // U SPORTS gained an LCM column (2026-12-10): whoever showed U SPORTS before then gets
+    // both, ONCE. A choice saved since carries usp2, so unticking LCM stays unticked.
+    if (o && o.cols && !o.usp2 && o.cols.trUS) state.tsForm.cols.trUSL = true;
     // A stored selection with nothing in it would render an empty table on open.
     if (!Object.keys(state.tsForm.src).some((k) => state.tsForm.src[k])) state.tsForm.src.canada = true;
   } catch (e) {}
 }
 function saveTsCols() {
   try {
-    localStorage.setItem(TS_COLS_KEY, JSON.stringify({ src: state.tsForm.src, cols: state.tsForm.cols }));
+    localStorage.setItem(TS_COLS_KEY, JSON.stringify({ src: state.tsForm.src, cols: state.tsForm.cols, usp2: true }));
   } catch (e) {}
 }
 
@@ -6800,14 +6804,16 @@ function stdPickHtml() {
     </div>`;
 }
 
-const STD_AS_OF = 'World Aquatics Dec 2025 \u00b7 Swimming Canada Sept 2025';
+const STD_AS_OF = 'World Aquatics Dec 2025 \u00b7 Swimming Canada Sept 2025 \u00b7 U SPORTS cuts Dec 2026';
 const STD_DEFS = [
   { k: 'olyA',  label: 'Olympic A',      course: 'LCM', org: 'LA28', src: 'world' },
   { k: 'olyB',  label: 'Olympic B',      course: 'LCM', org: 'LA28', src: 'world', note: 'A + 1.0%' },
   { k: 'olyM',  label: 'Olympic minimum', course: 'LCM', org: 'LA28', src: 'world', note: 'already in the quota' },
   { k: 'trSen', label: 'Trials Senior',  course: 'LCM', org: 'Swimming Canada', src: 'canada' },
   { k: 'trJun', label: 'Trials Junior',  course: 'LCM', org: 'Swimming Canada', src: 'canada', note: 'birth years set each year' },
-  { k: 'trUS',  label: 'U SPORTS',       course: 'SCM', org: 'Swimming Canada', src: 'canada' },
+  // U SPORTS cuts as Gael supplied them 2026-12-10. Same course only, never converted.
+  { k: 'trUS',  label: 'U SPORTS',       course: 'SCM', org: 'U SPORTS', src: 'canada', noConvert: true },
+  { k: 'trUSL', label: 'U SPORTS',       course: 'LCM', org: 'U SPORTS', src: 'canada', noConvert: true },
   { k: 'coSCM', label: 'Canadian Open',  course: 'SCM', org: 'Swimming Canada', src: 'canada' },
   { k: 'coLCM', label: 'Canadian Open',  course: 'LCM', org: 'Swimming Canada', src: 'canada' },
   // Swim Ontario (2026-11-17). Same course only, never converted; OJI counts a dated window.
@@ -6818,18 +6824,18 @@ const STD_DEFS = [
 ];
 const stdTimes = {
   M: {
-    Back: { 50: { coSCM: 27.09, coLCM: 27.9, trJun: 27.88, trSen: 27.22, trUS: 26.43, olyM: 25.35 }, 100: { coSCM: 57.89, coLCM: 59.63, trJun: 59.8, trSen: 57.91, trUS: 56.22, olyA: 53, olyB: 53.53 }, 200: { coSCM: 126.13, coLCM: 129.91, trJun: 131.31, trSen: 127.75, trUS: 124.03, olyA: 116.05, olyB: 117.21 } },
-    Breast: { 50: { coSCM: 29.41, coLCM: 30.29, trJun: 30.36, trSen: 29.38, trUS: 28.52, olyM: 27.71 }, 100: { coSCM: 64.36, coLCM: 66.29, trJun: 66.86, trSen: 64.42, trUS: 62.54, olyA: 59.27, olyB: 59.86 }, 200: { coSCM: 140.41, coLCM: 144.62, trJun: 146.22, trSen: 142.1, trUS: 137.96, olyA: 129.35, olyB: 130.64 } },
-    Fly: { 50: { coSCM: 25.14, coLCM: 25.89, trJun: 26.05, trSen: 25.19, trUS: 24.46, olyM: 23.55 }, 100: { coSCM: 55.3, coLCM: 56.96, trJun: 57.29, trSen: 55.28, trUS: 53.67, olyA: 51.06, olyB: 51.57 }, 200: { coSCM: 124.34, coLCM: 128.07, trJun: 129.7, trSen: 126.39, trUS: 122.71, olyA: 114.69, olyB: 115.84 } },
-    Free: { 50: { coSCM: 23.42, coLCM: 24.12, trJun: 24.34, trSen: 23.27, trUS: 22.59, olyA: 21.69, olyB: 21.91 }, 100: { coSCM: 51.07, coLCM: 52.6, trJun: 53.09, trSen: 51.09, trUS: 49.6, olyA: 47.86, olyB: 48.34 }, 200: { coSCM: 111.62, coLCM: 114.97, trJun: 116.47, trSen: 113, trUS: 109.71, olyA: 105.83, olyB: 106.89 }, 400: { coSCM: 239.01, coLCM: 246.18, trJun: 248.73, trSen: 241.69, trUS: 234.65, olyA: 225.46, olyB: 227.71 }, 800: { coSCM: 507.93, coLCM: 523.17, trJun: 519.36, trSen: 506.89, olyA: 467.04, olyB: 471.71 }, 1500: { coSCM: 966.66, coLCM: 995.66, trJun: 991.79, trSen: 978.02, trUS: 949.53, olyA: 891.62, olyB: 900.54 } },
-    IM: { 200: { coSCM: 126.94, coLCM: 130.75, trJun: 132.2, trSen: 127.63, trUS: 123.91, olyA: 117.54, olyB: 118.72 }, 400: { coSCM: 273.61, coLCM: 281.82, trJun: 284.47, trSen: 276.96, trUS: 268.89, olyA: 251.52, olyB: 254.04 } },
+    Back: { 50: { coSCM: 27.09, coLCM: 27.9, trJun: 27.88, trSen: 27.22, olyM: 25.35 }, 100: { coSCM: 57.89, coLCM: 59.63, trJun: 59.8, trSen: 57.91, olyA: 53, olyB: 53.53 }, 200: { coSCM: 126.13, coLCM: 129.91, trJun: 131.31, trSen: 127.75, olyA: 116.05, olyB: 117.21 } },
+    Breast: { 50: { coSCM: 29.41, coLCM: 30.29, trJun: 30.36, trSen: 29.38, olyM: 27.71 }, 100: { coSCM: 64.36, coLCM: 66.29, trJun: 66.86, trSen: 64.42, olyA: 59.27, olyB: 59.86 }, 200: { coSCM: 140.41, coLCM: 144.62, trJun: 146.22, trSen: 142.1, olyA: 129.35, olyB: 130.64 } },
+    Fly: { 50: { coSCM: 25.14, coLCM: 25.89, trJun: 26.05, trSen: 25.19, olyM: 23.55 }, 100: { coSCM: 55.3, coLCM: 56.96, trJun: 57.29, trSen: 55.28, olyA: 51.06, olyB: 51.57 }, 200: { coSCM: 124.34, coLCM: 128.07, trJun: 129.7, trSen: 126.39, olyA: 114.69, olyB: 115.84 } },
+    Free: { 50: { coSCM: 23.42, coLCM: 24.12, trJun: 24.34, trSen: 23.27, olyA: 21.69, olyB: 21.91 }, 100: { coSCM: 51.07, coLCM: 52.6, trJun: 53.09, trSen: 51.09, olyA: 47.86, olyB: 48.34 }, 200: { coSCM: 111.62, coLCM: 114.97, trJun: 116.47, trSen: 113, olyA: 105.83, olyB: 106.89 }, 400: { coSCM: 239.01, coLCM: 246.18, trJun: 248.73, trSen: 241.69, olyA: 225.46, olyB: 227.71 }, 800: { coSCM: 507.93, coLCM: 523.17, trJun: 519.36, trSen: 506.89, olyA: 467.04, olyB: 471.71 }, 1500: { coSCM: 966.66, coLCM: 995.66, trJun: 991.79, trSen: 978.02, olyA: 891.62, olyB: 900.54 } },
+    IM: { 200: { coSCM: 126.94, coLCM: 130.75, trJun: 132.2, trSen: 127.63, olyA: 117.54, olyB: 118.72 }, 400: { coSCM: 273.61, coLCM: 281.82, trJun: 284.47, trSen: 276.96, olyA: 251.52, olyB: 254.04 } },
   },
   F: {
-    Back: { 50: { coSCM: 29.96, coLCM: 30.86, trJun: 30.58, trSen: 30.16, trUS: 28.96, olyM: 28.59 }, 100: { coSCM: 63.64, coLCM: 65.55, trJun: 65.39, trSen: 63.8, trUS: 61.4, olyA: 59.49, olyB: 60.08 }, 200: { coSCM: 137.89, coLCM: 142.03, trJun: 141.82, trSen: 139.21, trUS: 134.41, olyA: 128.95, olyB: 130.24 } },
-    Breast: { 50: { coSCM: 33.26, coLCM: 34.26, trJun: 33.95, trSen: 33.48, trUS: 32.48, olyM: 31.33 }, 100: { coSCM: 72.29, coLCM: 74.46, trJun: 74.37, trSen: 72.46, trUS: 70.46, olyA: 66.1, olyB: 66.76 }, 200: { coSCM: 157.33, coLCM: 162.05, trJun: 161.47, trSen: 157.81, trUS: 153.74, olyA: 143.49, olyB: 144.92 } },
-    Fly: { 50: { coSCM: 27.94, coLCM: 28.78, trJun: 28.68, trSen: 28.13, trUS: 27.43, olyM: 26.57 }, 100: { coSCM: 61.95, coLCM: 63.81, trJun: 63.43, trSen: 62.26, trUS: 60.54, olyA: 57.38, olyB: 57.95 }, 200: { coSCM: 137.87, coLCM: 142.01, trJun: 141.61, trSen: 139.43, trUS: 136.63, olyA: 128.15, olyB: 129.43 } },
-    Free: { 50: { coSCM: 26.36, coLCM: 27.15, trJun: 26.88, trSen: 26.3, trUS: 25.5, olyA: 24.56, olyB: 24.81 }, 100: { coSCM: 56.61, coLCM: 58.31, trJun: 58.3, trSen: 56.79, trUS: 55.19, olyA: 53.6, olyB: 54.14 }, 200: { coSCM: 122.47, coLCM: 126.14, trJun: 126.68, trSen: 123.73, trUS: 120.39, olyA: 116.43, olyB: 117.59 }, 400: { coSCM: 261.15, coLCM: 268.98, trJun: 266.87, trSen: 262.57, trUS: 256.17, olyA: 246.27, olyB: 248.73 }, 800: { coSCM: 542.58, coLCM: 558.86, trJun: 554.67, trSen: 546.54, trUS: 533.74, olyA: 506.71, olyB: 511.78 }, 1500: { coSCM: 1056.18, coLCM: 1087.87, trJun: 1068.37, trSen: 1061.18, olyA: 968.65, olyB: 978.34 } },
-    IM: { 200: { coSCM: 140.19, coLCM: 144.4, trJun: 143.27, trSen: 139.92, trUS: 136.72, olyA: 129.9, olyB: 131.2 }, 400: { coSCM: 297.84, coLCM: 306.78, trJun: 305.36, trSen: 300.92, trUS: 294.23, olyA: 277.33, olyB: 280.1 } },
+    Back: { 50: { coSCM: 29.96, coLCM: 30.86, trJun: 30.58, trSen: 30.16, olyM: 28.59 }, 100: { coSCM: 63.64, coLCM: 65.55, trJun: 65.39, trSen: 63.8, olyA: 59.49, olyB: 60.08 }, 200: { coSCM: 137.89, coLCM: 142.03, trJun: 141.82, trSen: 139.21, olyA: 128.95, olyB: 130.24 } },
+    Breast: { 50: { coSCM: 33.26, coLCM: 34.26, trJun: 33.95, trSen: 33.48, olyM: 31.33 }, 100: { coSCM: 72.29, coLCM: 74.46, trJun: 74.37, trSen: 72.46, olyA: 66.1, olyB: 66.76 }, 200: { coSCM: 157.33, coLCM: 162.05, trJun: 161.47, trSen: 157.81, olyA: 143.49, olyB: 144.92 } },
+    Fly: { 50: { coSCM: 27.94, coLCM: 28.78, trJun: 28.68, trSen: 28.13, olyM: 26.57 }, 100: { coSCM: 61.95, coLCM: 63.81, trJun: 63.43, trSen: 62.26, olyA: 57.38, olyB: 57.95 }, 200: { coSCM: 137.87, coLCM: 142.01, trJun: 141.61, trSen: 139.43, olyA: 128.15, olyB: 129.43 } },
+    Free: { 50: { coSCM: 26.36, coLCM: 27.15, trJun: 26.88, trSen: 26.3, olyA: 24.56, olyB: 24.81 }, 100: { coSCM: 56.61, coLCM: 58.31, trJun: 58.3, trSen: 56.79, olyA: 53.6, olyB: 54.14 }, 200: { coSCM: 122.47, coLCM: 126.14, trJun: 126.68, trSen: 123.73, olyA: 116.43, olyB: 117.59 }, 400: { coSCM: 261.15, coLCM: 268.98, trJun: 266.87, trSen: 262.57, olyA: 246.27, olyB: 248.73 }, 800: { coSCM: 542.58, coLCM: 558.86, trJun: 554.67, trSen: 546.54, olyA: 506.71, olyB: 511.78 }, 1500: { coSCM: 1056.18, coLCM: 1087.87, trJun: 1068.37, trSen: 1061.18, olyA: 968.65, olyB: 978.34 } },
+    IM: { 200: { coSCM: 140.19, coLCM: 144.4, trJun: 143.27, trSen: 139.92, olyA: 129.9, olyB: 131.2 }, 400: { coSCM: 297.84, coLCM: 306.78, trJun: 305.36, trSen: 300.92, olyA: 277.33, olyB: 280.1 } },
   },
 };
 
@@ -6839,6 +6845,14 @@ function stdPct(gap, target) {
   const p = Math.abs(gap) / target * 100;
   return (p > 0 && p < 0.05 ? '<0.1' : p.toFixed(1)) + '%';
 }
+
+// U SPORTS cuts, SCM (trUS) and LCM (trUSL), from the table Gael supplied 2026-12-10.
+// Relays in that table are not stored: the app has no relay standards.
+const STD_USP = {"F":{"Free":{"50":{"trUS":26.24,"trUSL":27.03},"100":{"trUS":57.08,"trUSL":58.79},"200":{"trUS":123.3,"trUSL":127.0},"400":{"trUS":262.67,"trUSL":270.55},"800":{"trUS":543.79,"trUSL":560.1}},"Back":{"50":{"trUS":29.2,"trUSL":30.08},"100":{"trUS":63.17,"trUSL":65.07},"200":{"trUS":136.88,"trUSL":140.99}},"Breast":{"50":{"trUS":32.81,"trUSL":33.79},"100":{"trUS":71.38,"trUSL":73.52},"200":{"trUS":157.0,"trUSL":161.71}},"Fly":{"50":{"trUS":28.03,"trUSL":28.87},"100":{"trUS":62.67,"trUSL":64.55},"200":{"trUS":141.33,"trUSL":145.57}},"IM":{"200":{"trUS":140.79,"trUSL":145.01},"400":{"trUS":297.41,"trUSL":306.33}}},"M":{"Free":{"50":{"trUS":22.88,"trUSL":23.57},"100":{"trUS":50.09,"trUSL":51.59},"200":{"trUS":109.44,"trUSL":112.72},"400":{"trUS":235.39,"trUSL":242.45},"1500":{"trUS":956.14,"trUSL":984.82}},"Back":{"50":{"trUS":25.72,"trUSL":26.49},"100":{"trUS":55.47,"trUSL":57.13},"200":{"trUS":122.27,"trUSL":125.94}},"Breast":{"50":{"trUS":28.38,"trUSL":29.23},"100":{"trUS":61.76,"trUSL":63.61},"200":{"trUS":135.91,"trUSL":139.99}},"Fly":{"50":{"trUS":24.53,"trUSL":25.27},"100":{"trUS":54.56,"trUSL":56.2},"200":{"trUS":122.84,"trUSL":126.53}},"IM":{"200":{"trUS":123.65,"trUSL":127.36},"400":{"trUS":265.31,"trUSL":273.27}}}};
+Object.keys(STD_USP).forEach((sx) => Object.keys(STD_USP[sx]).forEach((st) => Object.keys(STD_USP[sx][st]).forEach((d) => {
+  const ev = ((stdTimes[sx] = stdTimes[sx] || {})[st] = stdTimes[sx][st] || {});
+  ev[d] = Object.assign(ev[d] || {}, STD_USP[sx][st][d]);
+})));
 
 // Swim Ontario times (OJI 2026, OSC 2027 17 & over), from the official PDFs via the file Gael
 // supplied 2026-11-17 (outputs/swim_ontario_standards_OJI2026_OSC2027.csv). Merged into stdTimes.
@@ -10187,12 +10201,13 @@ function handleAction(action, el) {
       const r = state.result;
       const sid = resolveSid(state.form);
       // Same-event plan already saved for this swimmer? Offer replace (showing the old
-      // target) or keep both (Gaël 2026-07-22e). Edits-in-place (reviewId) skip the prompt.
+      // target) or cancel, so the time can be adjusted first (Gaël 2026-12-10; until then
+      // Cancel kept both). Edits-in-place (reviewId) skip the prompt.
       if (!state.reviewId) {
         const dup = state.saved.filter(x => x.sid === sid && (!x.kind || x.kind === 'plan') &&
           x.distance === r.distance && x.stroke === r.stroke && x.pool === r.pool).pop();
         if (dup) {
-          if (confirm(`${nm} already has a ${r.distance} ${r.stroke} ${r.pool} plan — target ${formatTime(dup.targetSeconds)}.\n\nOK = replace it with ${formatTime(r.targetSeconds)}\nCancel = keep both (saves a new entry)`)) {
+          if (confirm(`${nm} already has a ${r.distance} ${r.stroke} ${r.pool} plan — target ${formatTime(dup.targetSeconds)}.\n\nOK = replace it with ${formatTime(r.targetSeconds)}\nCancel = don’t save`)) {
             dup.sex = r.sex; dup.targetSeconds = r.targetSeconds;
             if (state.form.isTarget !== false) {
               state.saved.forEach((x) => {
@@ -10207,6 +10222,7 @@ function handleAction(action, el) {
             render();
             break;
           }
+          break;   // Cancel: nothing saved; they stay on the screen to adjust the time
         }
       }
       // Saving against a named swimmer sets their season target by default; the star on the
