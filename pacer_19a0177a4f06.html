@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Split Compass — v3 (private preview)</title>
   <link rel="manifest" href="manifest-v3.webmanifest">
-  <meta name="theme-color" content="#0891b2">
+  <meta name="theme-color" content="#0e7490">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -20,10 +20,13 @@
   -->
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="author" content="Gaël Chaubet" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <style>
+    /* Our own copies (v92): works offline from the first visit, and nobody else sees the visit. */
+    @font-face { font-family: 'Inter'; font-weight: 100 900; font-display: swap; src: url(font-inter.woff2) format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Inter'; font-weight: 100 900; font-display: swap; src: url(font-inter-ext.woff2) format('woff2');
+      unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+02BD-02C5, U+02C7-02CC, U+1E00-1E9F, U+1EF2-1EFF; }
+    @font-face { font-family: 'JetBrains Mono'; font-weight: 100 800; font-display: swap; src: url(font-mono.woff2) format('woff2'); }
     body { font-family: 'Inter', system-ui, sans-serif; font-feature-settings: "tnum", "ss01"; }
     .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-feature-settings: "tnum"; font-variant-numeric: tabular-nums; }
     .tnum { font-variant-numeric: tabular-nums; }
@@ -253,7 +256,7 @@
   </style>
   <!-- Tailwind, compiled by outputs/build_css.py. After the styles above on purpose: the CDN
        compiler this replaced added its rules last, and the cascade depends on that order. -->
-  <style id="tw-css">/*TW*/*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.visible{visibility:visible}.invisible{visibility:hidden}.collapse{visibility:collapse}.static{position:static}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.left-0{left:0}.left-0\.5{left:.125rem}.left-\[18px\]{left:18px}.top-0{top:0}.top-0\.5{top:.125rem}.z-10{z-index:10}.-m-2{margin:-.5rem}.m-2{margin:.5rem}.m-3{margin:.75rem}.-mx-2{margin-left:-.5rem;margin-right:-.5rem}.-mx-5{margin-left:-1.25rem;margin-right:-1.25rem}.-my-2{margin-top:-.5rem;margin-bottom:-.5rem}.mx-2{margin-left:.5rem;margin-right:.5rem}.mx-3{margin-left:.75rem;margin-right:.75rem}.mx-5{margin-left:1.25rem;margin-right:1.25rem}.mx-auto{margin-left:auto;margin-right:auto}.my-1{margin-top:.25rem;margin-bottom:.25rem}.my-2{margin-top:.5rem;margin-bottom:.5rem}.my-3{margin-top:.75rem;margin-bottom:.75rem}.-mb-2{margin-bottom:-.5rem}.-mr-3{margin-right:-.75rem}.-mt-1{margin-top:-.25rem}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-2\.5{margin-bottom:.625rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.ml-0\.5{margin-left:.125rem}.ml-1\.5{margin-left:.375rem}.ml-3{margin-left:.75rem}.ml-auto{margin-left:auto}.mr-1{margin-right:.25rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-2\.5{margin-top:.625rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.\!block{display:block!important}.block{display:block}.inline-block{display:inline-block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.\!table{display:table!important}.table{display:table}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-14{height:3.5rem}.h-2{height:.5rem}.h-3{height:.75rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-9{height:2.25rem}.h-\[76px\]{height:76px}.h-full{height:100%}.min-h-\[36px\]{min-height:36px}.min-h-\[40px\]{min-height:40px}.min-h-\[44px\]{min-height:44px}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-2{width:.5rem}.w-24{width:6rem}.w-28{width:7rem}.w-44{width:11rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-9{width:2.25rem}.w-\[150px\]{width:150px}.w-\[4\.5rem\]{width:4.5rem}.w-\[76px\]{width:76px}.w-full{width:100%}.min-w-0{min-width:0}.max-w-\[140px\]{max-width:140px}.max-w-\[220px\]{max-width:220px}.max-w-\[46\%\]{max-width:46%}.flex-1{flex:1 1 0%}.flex-\[0\.82\]{flex:0.82}.flex-\[1\.18\]{flex:1.18}.flex-shrink{flex-shrink:1}.flex-shrink-0{flex-shrink:0}.shrink{flex-shrink:1}.border-collapse{border-collapse:collapse}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.resize-none{resize:none}.resize{resize:both}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-x-2{-moz-column-gap:.5rem;column-gap:.5rem}.gap-x-3{-moz-column-gap:.75rem;column-gap:.75rem}.gap-y-2{row-gap:.5rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.rounded-l-xl{border-top-left-radius:.75rem;border-bottom-left-radius:.75rem}.rounded-r-xl{border-top-right-radius:.75rem;border-bottom-right-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-l-0{border-left-width:0}.border-t{border-top-width:1px}.border-t-2{border-top-width:2px}.border-dashed{border-style:dashed}.border-amber-100{--tw-border-opacity:1;border-color:rgb(254 243 199/var(--tw-border-opacity,1))}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.border-cyan-100{--tw-border-opacity:1;border-color:rgb(207 250 254/var(--tw-border-opacity,1))}.border-cyan-200{--tw-border-opacity:1;border-color:rgb(165 243 252/var(--tw-border-opacity,1))}.border-cyan-300{--tw-border-opacity:1;border-color:rgb(103 232 249/var(--tw-border-opacity,1))}.border-cyan-500{--tw-border-opacity:1;border-color:rgb(6 182 212/var(--tw-border-opacity,1))}.border-cyan-600{--tw-border-opacity:1;border-color:rgb(8 145 178/var(--tw-border-opacity,1))}.border-emerald-100{--tw-border-opacity:1;border-color:rgb(209 250 229/var(--tw-border-opacity,1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208/var(--tw-border-opacity,1))}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183/var(--tw-border-opacity,1))}.border-emerald-400{--tw-border-opacity:1;border-color:rgb(52 211 153/var(--tw-border-opacity,1))}.border-pink-200{--tw-border-opacity:1;border-color:rgb(251 207 232/var(--tw-border-opacity,1))}.border-rose-100{--tw-border-opacity:1;border-color:rgb(255 228 230/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211/var(--tw-border-opacity,1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-slate-400{--tw-border-opacity:1;border-color:rgb(148 163 184/var(--tw-border-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-cyan-100{--tw-bg-opacity:1;background-color:rgb(207 250 254/var(--tw-bg-opacity,1))}.bg-cyan-50{--tw-bg-opacity:1;background-color:rgb(236 254 255/var(--tw-bg-opacity,1))}.bg-cyan-50\/60{background-color:rgba(236,254,255,.6)}.bg-cyan-50\/70{background-color:rgba(236,254,255,.7)}.bg-cyan-500{--tw-bg-opacity:1;background-color:rgb(6 182 212/var(--tw-bg-opacity,1))}.bg-cyan-600{--tw-bg-opacity:1;background-color:rgb(8 145 178/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-emerald-50\/70{background-color:rgba(236,253,245,.7)}.bg-indigo-500{--tw-bg-opacity:1;background-color:rgb(99 102 241/var(--tw-bg-opacity,1))}.bg-pink-50{--tw-bg-opacity:1;background-color:rgb(253 242 248/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.bg-sky-400{--tw-bg-opacity:1;background-color:rgb(56 189 248/var(--tw-bg-opacity,1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-300{--tw-bg-opacity:1;background-color:rgb(203 213 225/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-50\/60{background-color:rgba(248,250,252,.6)}.bg-slate-50\/70{background-color:rgba(248,250,252,.7)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.from-cyan-50{--tw-gradient-from:#ecfeff var(--tw-gradient-from-position);--tw-gradient-to:rgba(236,254,255,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-white{--tw-gradient-to:#fff var(--tw-gradient-to-position)}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-20{padding-top:5rem;padding-bottom:5rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-0\.5{padding-bottom:.125rem}.pb-1{padding-bottom:.25rem}.pb-1\.5{padding-bottom:.375rem}.pb-2{padding-bottom:.5rem}.pb-2\.5{padding-bottom:.625rem}.pb-3{padding-bottom:.75rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pl-0\.5{padding-left:.125rem}.pl-1{padding-left:.25rem}.pl-2{padding-left:.5rem}.pl-2\.5{padding-left:.625rem}.pl-3{padding-left:.75rem}.pr-2\.5{padding-right:.625rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-2\.5{padding-top:.625rem}.pt-3{padding-top:.75rem}.pt-3\.5{padding-top:.875rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.align-middle{vertical-align:middle}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[12\.5px\]{font-size:12.5px}.text-\[12px\]{font-size:12px}.text-\[13px\]{font-size:13px}.text-\[14px\]{font-size:14px}.text-\[15px\]{font-size:15px}.text-\[16px\]{font-size:16px}.text-\[17px\]{font-size:17px}.text-\[18px\]{font-size:18px}.text-\[22px\]{font-size:22px}.text-\[28px\]{font-size:28px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.normal-case{text-transform:none}.ordinal{--tw-ordinal:ordinal;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-normal{letter-spacing:0}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11/var(--tw-text-opacity,1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-cyan-100{--tw-text-opacity:1;color:rgb(207 250 254/var(--tw-text-opacity,1))}.text-cyan-600{--tw-text-opacity:1;color:rgb(8 145 178/var(--tw-text-opacity,1))}.text-cyan-700{--tw-text-opacity:1;color:rgb(14 116 144/var(--tw-text-opacity,1))}.text-cyan-800{--tw-text-opacity:1;color:rgb(21 94 117/var(--tw-text-opacity,1))}.text-cyan-900{--tw-text-opacity:1;color:rgb(22 78 99/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59/var(--tw-text-opacity,1))}.text-pink-700{--tw-text-opacity:1;color:rgb(190 24 93/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57/var(--tw-text-opacity,1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.opacity-50{opacity:.5}.opacity-80{opacity:.8}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-md,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-cyan-600\/20{--tw-shadow-color:rgba(8,145,178,.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-cyan-900\/10{--tw-shadow-color:rgba(22,78,99,.1);--tw-shadow:var(--tw-shadow-colored)}.outline-none{outline:2px solid transparent;outline-offset:2px}.outline{outline-style:solid}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.last\:mb-0:last-child{margin-bottom:0}.last\:border-0:last-child{border-width:0}.focus-within\:border-cyan-500:focus-within{--tw-border-opacity:1;border-color:rgb(6 182 212/var(--tw-border-opacity,1))}.hover\:border-cyan-300:hover{--tw-border-opacity:1;border-color:rgb(103 232 249/var(--tw-border-opacity,1))}.hover\:bg-cyan-100:hover{--tw-bg-opacity:1;background-color:rgb(207 250 254/var(--tw-bg-opacity,1))}.hover\:bg-cyan-50:hover{--tw-bg-opacity:1;background-color:rgb(236 254 255/var(--tw-bg-opacity,1))}.hover\:bg-cyan-50\/40:hover{background-color:rgba(236,254,255,.4)}.hover\:bg-cyan-50\/50:hover{background-color:rgba(236,254,255,.5)}.hover\:bg-cyan-700:hover{--tw-bg-opacity:1;background-color:rgb(14 116 144/var(--tw-bg-opacity,1))}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.hover\:bg-pink-100:hover{--tw-bg-opacity:1;background-color:rgb(252 231 243/var(--tw-bg-opacity,1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.hover\:bg-sky-100:hover{--tw-bg-opacity:1;background-color:rgb(224 242 254/var(--tw-bg-opacity,1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.hover\:text-cyan-700:hover{--tw-text-opacity:1;color:rgb(14 116 144/var(--tw-text-opacity,1))}.hover\:text-rose-700:hover{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.hover\:text-slate-700:hover{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}.focus\:border-cyan-500:focus{--tw-border-opacity:1;border-color:rgb(6 182 212/var(--tw-border-opacity,1))}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-cyan-300:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(103 232 249/var(--tw-ring-opacity,1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95}.active\:scale-95:active,.active\:scale-\[0\.98\]:active{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[0\.98\]:active{--tw-scale-x:0.98;--tw-scale-y:0.98}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:bg-cyan-100:active{--tw-bg-opacity:1;background-color:rgb(207 250 254/var(--tw-bg-opacity,1))}.active\:bg-cyan-50:active{--tw-bg-opacity:1;background-color:rgb(236 254 255/var(--tw-bg-opacity,1))}.active\:bg-slate-100:active{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.active\:bg-slate-50:active{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}/*/TW*/</style>
+  <style id="tw-css">/*TW*/*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.visible{visibility:visible}.invisible{visibility:hidden}.collapse{visibility:collapse}.static{position:static}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.left-0{left:0}.left-0\.5{left:.125rem}.left-\[18px\]{left:18px}.top-0{top:0}.top-0\.5{top:.125rem}.z-10{z-index:10}.-m-2{margin:-.5rem}.m-2{margin:.5rem}.m-3{margin:.75rem}.-mx-2{margin-left:-.5rem;margin-right:-.5rem}.-mx-5{margin-left:-1.25rem;margin-right:-1.25rem}.-my-2{margin-top:-.5rem;margin-bottom:-.5rem}.mx-2{margin-left:.5rem;margin-right:.5rem}.mx-3{margin-left:.75rem;margin-right:.75rem}.mx-5{margin-left:1.25rem;margin-right:1.25rem}.mx-auto{margin-left:auto;margin-right:auto}.my-1{margin-top:.25rem;margin-bottom:.25rem}.my-2{margin-top:.5rem;margin-bottom:.5rem}.my-3{margin-top:.75rem;margin-bottom:.75rem}.-mb-2{margin-bottom:-.5rem}.-mr-3{margin-right:-.75rem}.-mt-1{margin-top:-.25rem}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-2\.5{margin-bottom:.625rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.ml-0\.5{margin-left:.125rem}.ml-1\.5{margin-left:.375rem}.ml-3{margin-left:.75rem}.ml-auto{margin-left:auto}.mr-1{margin-right:.25rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-2\.5{margin-top:.625rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.\!block{display:block!important}.block{display:block}.inline-block{display:inline-block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.\!table{display:table!important}.table{display:table}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-14{height:3.5rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-3{height:.75rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-9{height:2.25rem}.h-\[76px\]{height:76px}.h-full{height:100%}.min-h-\[36px\]{min-height:36px}.min-h-\[40px\]{min-height:40px}.min-h-\[44px\]{min-height:44px}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-2{width:.5rem}.w-24{width:6rem}.w-28{width:7rem}.w-44{width:11rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-9{width:2.25rem}.w-\[150px\]{width:150px}.w-\[4\.5rem\]{width:4.5rem}.w-\[76px\]{width:76px}.w-full{width:100%}.min-w-0{min-width:0}.max-w-\[140px\]{max-width:140px}.max-w-\[220px\]{max-width:220px}.max-w-\[46\%\]{max-width:46%}.flex-1{flex:1 1 0%}.flex-\[0\.82\]{flex:0.82}.flex-\[1\.18\]{flex:1.18}.flex-shrink{flex-shrink:1}.flex-shrink-0{flex-shrink:0}.shrink{flex-shrink:1}.border-collapse{border-collapse:collapse}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.resize-none{resize:none}.resize{resize:both}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-x-2{-moz-column-gap:.5rem;column-gap:.5rem}.gap-x-3{-moz-column-gap:.75rem;column-gap:.75rem}.gap-y-2{row-gap:.5rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.rounded-l-xl{border-top-left-radius:.75rem;border-bottom-left-radius:.75rem}.rounded-r-xl{border-top-right-radius:.75rem;border-bottom-right-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-l-0{border-left-width:0}.border-t{border-top-width:1px}.border-t-2{border-top-width:2px}.border-dashed{border-style:dashed}.border-amber-100{--tw-border-opacity:1;border-color:rgb(254 243 199/var(--tw-border-opacity,1))}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.border-cyan-100{--tw-border-opacity:1;border-color:rgb(207 250 254/var(--tw-border-opacity,1))}.border-cyan-200{--tw-border-opacity:1;border-color:rgb(165 243 252/var(--tw-border-opacity,1))}.border-cyan-300{--tw-border-opacity:1;border-color:rgb(103 232 249/var(--tw-border-opacity,1))}.border-cyan-500{--tw-border-opacity:1;border-color:rgb(6 182 212/var(--tw-border-opacity,1))}.border-cyan-600{--tw-border-opacity:1;border-color:rgb(8 145 178/var(--tw-border-opacity,1))}.border-emerald-100{--tw-border-opacity:1;border-color:rgb(209 250 229/var(--tw-border-opacity,1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208/var(--tw-border-opacity,1))}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183/var(--tw-border-opacity,1))}.border-emerald-400{--tw-border-opacity:1;border-color:rgb(52 211 153/var(--tw-border-opacity,1))}.border-pink-200{--tw-border-opacity:1;border-color:rgb(251 207 232/var(--tw-border-opacity,1))}.border-rose-100{--tw-border-opacity:1;border-color:rgb(255 228 230/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211/var(--tw-border-opacity,1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-slate-400{--tw-border-opacity:1;border-color:rgb(148 163 184/var(--tw-border-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-cyan-100{--tw-bg-opacity:1;background-color:rgb(207 250 254/var(--tw-bg-opacity,1))}.bg-cyan-50{--tw-bg-opacity:1;background-color:rgb(236 254 255/var(--tw-bg-opacity,1))}.bg-cyan-50\/60{background-color:rgba(236,254,255,.6)}.bg-cyan-50\/70{background-color:rgba(236,254,255,.7)}.bg-cyan-500{--tw-bg-opacity:1;background-color:rgb(6 182 212/var(--tw-bg-opacity,1))}.bg-cyan-600{--tw-bg-opacity:1;background-color:rgb(8 145 178/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-emerald-50\/70{background-color:rgba(236,253,245,.7)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-indigo-500{--tw-bg-opacity:1;background-color:rgb(99 102 241/var(--tw-bg-opacity,1))}.bg-pink-50{--tw-bg-opacity:1;background-color:rgb(253 242 248/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.bg-sky-400{--tw-bg-opacity:1;background-color:rgb(56 189 248/var(--tw-bg-opacity,1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-300{--tw-bg-opacity:1;background-color:rgb(203 213 225/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-50\/60{background-color:rgba(248,250,252,.6)}.bg-slate-50\/70{background-color:rgba(248,250,252,.7)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.from-cyan-50{--tw-gradient-from:#ecfeff var(--tw-gradient-from-position);--tw-gradient-to:rgba(236,254,255,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-white{--tw-gradient-to:#fff var(--tw-gradient-to-position)}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-20{padding-top:5rem;padding-bottom:5rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-0\.5{padding-bottom:.125rem}.pb-1{padding-bottom:.25rem}.pb-1\.5{padding-bottom:.375rem}.pb-2{padding-bottom:.5rem}.pb-2\.5{padding-bottom:.625rem}.pb-3{padding-bottom:.75rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pl-0\.5{padding-left:.125rem}.pl-1{padding-left:.25rem}.pl-2{padding-left:.5rem}.pl-2\.5{padding-left:.625rem}.pl-3{padding-left:.75rem}.pr-2\.5{padding-right:.625rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-2\.5{padding-top:.625rem}.pt-3{padding-top:.75rem}.pt-3\.5{padding-top:.875rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.align-middle{vertical-align:middle}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[12\.5px\]{font-size:12.5px}.text-\[12px\]{font-size:12px}.text-\[13px\]{font-size:13px}.text-\[14px\]{font-size:14px}.text-\[15px\]{font-size:15px}.text-\[16px\]{font-size:16px}.text-\[17px\]{font-size:17px}.text-\[18px\]{font-size:18px}.text-\[22px\]{font-size:22px}.text-\[28px\]{font-size:28px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.normal-case{text-transform:none}.ordinal{--tw-ordinal:ordinal;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-normal{letter-spacing:0}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11/var(--tw-text-opacity,1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-cyan-100{--tw-text-opacity:1;color:rgb(207 250 254/var(--tw-text-opacity,1))}.text-cyan-600{--tw-text-opacity:1;color:rgb(8 145 178/var(--tw-text-opacity,1))}.text-cyan-700{--tw-text-opacity:1;color:rgb(14 116 144/var(--tw-text-opacity,1))}.text-cyan-800{--tw-text-opacity:1;color:rgb(21 94 117/var(--tw-text-opacity,1))}.text-cyan-900{--tw-text-opacity:1;color:rgb(22 78 99/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59/var(--tw-text-opacity,1))}.text-pink-700{--tw-text-opacity:1;color:rgb(190 24 93/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57/var(--tw-text-opacity,1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.opacity-50{opacity:.5}.opacity-80{opacity:.8}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-md,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-cyan-600\/20{--tw-shadow-color:rgba(8,145,178,.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-cyan-900\/10{--tw-shadow-color:rgba(22,78,99,.1);--tw-shadow:var(--tw-shadow-colored)}.outline-none{outline:2px solid transparent;outline-offset:2px}.outline{outline-style:solid}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring,.ring-2{box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring-rose-300{--tw-ring-opacity:1;--tw-ring-color:rgb(253 164 175/var(--tw-ring-opacity,1))}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.last\:mb-0:last-child{margin-bottom:0}.last\:border-0:last-child{border-width:0}.focus-within\:border-cyan-500:focus-within{--tw-border-opacity:1;border-color:rgb(6 182 212/var(--tw-border-opacity,1))}.hover\:border-cyan-300:hover{--tw-border-opacity:1;border-color:rgb(103 232 249/var(--tw-border-opacity,1))}.hover\:bg-cyan-100:hover{--tw-bg-opacity:1;background-color:rgb(207 250 254/var(--tw-bg-opacity,1))}.hover\:bg-cyan-50:hover{--tw-bg-opacity:1;background-color:rgb(236 254 255/var(--tw-bg-opacity,1))}.hover\:bg-cyan-50\/40:hover{background-color:rgba(236,254,255,.4)}.hover\:bg-cyan-50\/50:hover{background-color:rgba(236,254,255,.5)}.hover\:bg-cyan-700:hover{--tw-bg-opacity:1;background-color:rgb(14 116 144/var(--tw-bg-opacity,1))}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.hover\:bg-pink-100:hover{--tw-bg-opacity:1;background-color:rgb(252 231 243/var(--tw-bg-opacity,1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.hover\:bg-sky-100:hover{--tw-bg-opacity:1;background-color:rgb(224 242 254/var(--tw-bg-opacity,1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.hover\:text-cyan-700:hover{--tw-text-opacity:1;color:rgb(14 116 144/var(--tw-text-opacity,1))}.hover\:text-rose-700:hover{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.hover\:text-slate-700:hover{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}.focus\:border-cyan-500:focus{--tw-border-opacity:1;border-color:rgb(6 182 212/var(--tw-border-opacity,1))}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-cyan-300:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(103 232 249/var(--tw-ring-opacity,1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95}.active\:scale-95:active,.active\:scale-\[0\.98\]:active{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[0\.98\]:active{--tw-scale-x:0.98;--tw-scale-y:0.98}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:bg-cyan-100:active{--tw-bg-opacity:1;background-color:rgb(207 250 254/var(--tw-bg-opacity,1))}.active\:bg-cyan-50:active{--tw-bg-opacity:1;background-color:rgb(236 254 255/var(--tw-bg-opacity,1))}.active\:bg-slate-100:active{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.active\:bg-slate-50:active{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}/*/TW*/</style>
   <style id="v88-css">
     /* One teal for every main action. #0e7490 on white is 5.4:1; the old cyan-600 was 3.7:1,
        hard to read on a bright deck. */
@@ -1151,7 +1154,9 @@ function generateInsights(prediction, actualSplits, swimmer) {
 //   'public'  -> index.html   (coach app)
 //   'swimmer' -> swimmer.html (one athlete, their own races only)
 const BUILD = 'private';
+const APP_VERSION = 93;                     // written by outputs/release.py from outputs/VERSION
 const PUBLIC_BUILD = BUILD !== 'private'; // hides the advanced tools (public + swimmer)
+const FULL = BUILD === 'private';           // every tool, swimmer screens included (v93)
 const SWIMMER = BUILD === 'swimmer';      // one-athlete edition: no roster, own data only
 // Saved predictions persist in the browser (localStorage) so a coach can search a
 // swimmer later and pull their splits. Multiple entries per name are allowed.
@@ -1236,6 +1241,9 @@ function entriesOf(sid) {
 // changes who "I" am. Shared origin with the coach build is intentional.
 const SELF_KEY = 'sc_self_sid';
 function selfSid() { try { return localStorage.getItem(SELF_KEY) || null; } catch (e) { return null; } }
+// All-tools build: whose journal may be shown. Starts as the swimmer app's own swimmer, if there is one here.
+const ME_KEY = 'sc_full_me';
+function meSid() { let v = null; try { v = localStorage.getItem(ME_KEY); } catch (e) {} return v === 'none' ? null : v || selfSid(); }
 function setSelfSid(sid) { try { localStorage.setItem(SELF_KEY, sid); } catch (e) {} }
 // Entries win once they exist; the stored copy covers the gap before the first save.
 function selfName() {
@@ -1286,6 +1294,8 @@ function upsertSaved(entry) {
     const i = state.saved.findIndex(x => x.id === state.reviewId);
     if (i >= 0) { entry.id = state.reviewId; entry.sid = state.saved[i].sid; state.saved[i] = entry; persistSaved(); return true; }
   }
+  const same = (x) => entrySig(Object.assign({}, x, { id: 0 })) === entrySig(Object.assign({}, entry, { id: 0 }));
+  if (['convert', 'adjacent', 'eff'].indexOf(entry.kind) >= 0 && state.saved.some((x) => x.kind === entry.kind && x.sid === entry.sid && same(x))) return true;
   state.saved.push(entry); persistSaved(); return false;
 }
 // match if any name token (first or last) starts with the typed query
@@ -1418,10 +1428,9 @@ const fiftySrRange = {
 };
 
 // Underwater kick target: UW time = k_uw x 50 m PB. 15 m for Free/Fly/Back, 10 m for
-// Breast (one long pullout). Freestyle borrows fly's underwater model (own ~9 m breakout
-// too biased to extrapolate to 15 m). Anchored to the 50 PB - underwater is a power quality.
+// Free and Breast (they surface at about 9 and 10 m), each from its own finalists. Anchored to the 50 PB - underwater is a power quality.
 const uwKuw = {
-  Free: { M: 0.345, F: 0.349, dist: 15 },
+  Free: { M: 0.185, F: 0.188, dist: 10 },
   Fly: { M: 0.324, F: 0.332, dist: 15 },
   Back: { M: 0.278, F: 0.275, dist: 15 },
   Breast: { M: 0.212, F: 0.206, dist: 10 },
@@ -1928,7 +1937,7 @@ function exportScreenCsv() {
 // but leaves that text alone). Edits made in the readable columns are not read back.
 // (Named exportBackupJson for history: tests and the Start over flow call it by that name.)
 const BACKUP_DATA_COL = 'Restore data (do not edit)';
-const BACKUP_KIND_LABEL = { race: 'Race', plan: 'Target time', goal: 'Goal', fifty: '50 splits', adjacent: 'Adjacent event',
+const BACKUP_KIND_LABEL = { race: 'Race', plan: 'Target time', goal: 'Goal', fifty: '50 splits', parts: 'Race breakdown', adjacent: 'Adjacent event',
   convert: 'Conversion', eff: 'Efficiency test', seg: 'Segment', mid: 'Middle 50', hundo: '100 splits', total: 'Total' };
 function backupCsvText() {
   const head = ['Type', 'Swimmer', 'Sex', 'Team', 'Stroke', 'Distance', 'Pool', 'Date', 'Meet', 'Round', 'Time', 'Splits', 'Notes', BACKUP_DATA_COL];
@@ -2103,8 +2112,16 @@ function triggerImportCsv() {
   inp.addEventListener('change', () => {
     const file = inp.files && inp.files[0]; if (!file) return;
     const reader = new FileReader();
-    reader.onload = () => { if (routeBackup(reader.result)) return; prepareImportPreview(reader.result); navigate('import-preview'); };
-    reader.readAsText(file);
+    reader.onload = () => {
+      let txt; try { txt = new TextDecoder('utf-8', { fatal: true }).decode(reader.result); }
+      catch (e) { try { txt = new TextDecoder('windows-1252').decode(reader.result); } catch (e2) { txt = ''; } }
+      if (routeBackup(txt)) return;
+      const P = parseHytekTopTimes(txt), swims = P.cands.length + P.scy.length;
+      if (!swims && !meetParseCsv(txt).error) { meetStart(txt); showToast('That is one meet’s results, so it opened here'); return; }
+      if (!swims) { showToast('No swims found. This needs the Individual Top Times CSV from Team Manager.'); return; }
+      prepareImportPreview(txt); navigate('import-preview');
+    };
+    reader.readAsArrayBuffer(file);
   });
   document.body.appendChild(inp); inp.click();
   setTimeout(() => inp.remove(), 1000);
@@ -2200,6 +2217,8 @@ function triggerImportMeet() {
       let txt; try { txt = new TextDecoder('utf-8', { fatal: true }).decode(reader.result); }
       catch (e) { try { txt = new TextDecoder('windows-1252').decode(reader.result); } catch (e2) { txt = ''; } }
       if (routeBackup(txt)) return;
+      const T = meetParseCsv(txt).error ? parseHytekTopTimes(txt) : null;
+      if (T && T.cands.length + T.scy.length) { prepareImportPreview(txt); navigate('import-preview'); showToast('That is a Team Manager season file, so it opened here'); return; }
       meetStart(txt);
     };
     reader.readAsArrayBuffer(file);
@@ -2333,6 +2352,7 @@ function renderImportMenu() {
     <div class="scrollable px-5 py-4 space-y-3 bg-slate-50">
       ${card('import-menu-season', 'Import from a season', 'A whole season of top times from Hy-Tek Team Manager — total times only. Feeds Best times and Training Pace.')}
       ${card('import-menu-meet', 'Import from a swim meet', 'One meet\u2019s results (CSV, one row per swim). You set the date and check the names before anything is saved.')}
+      ${SWIMMER ? '' : card('import-json', 'A file from a swimmer', 'Targets and races they sent with \u201cSend to my coach\u201d. You see every change before it is saved.').replace('<button ', '<button data-share-import ')}
       ${card('import-json', 'Restore a backup', 'A file you made with Back up. Brings back swimmers, times, targets and groups.')}
       ${SWIMMER ? '' : importStartOverHtml()}
     </div>`;
@@ -2511,6 +2531,222 @@ function renderImportPreview() {
       <button class="w-full text-sm text-muted py-2" data-action="back">Cancel</button>
     </div>`;
 }
+// ===== A swimmer's targets and races, sent to the coach as a file (v92) =====================
+// There is no server, so nothing travels by itself: the swimmer sends a file, the coach opens it.
+// Only the fields listed in shareRows() leave the phone. The journal (reflect), the race notes, the
+// other goals and the birth year are never read here.
+const SHARE_COL = 'Split Compass swimmer file (do not edit)';
+const SHARE_SENT_KEY = 'sc_sent';
+function shareRows(scope) {
+  const sid = selfSid(); if (!sid) return [];
+  const who = { v: 1, sid, name: selfName(), sex: selfSex() === 'M' ? 'M' : 'F' };
+  const out = [];
+  state.saved.forEach((x) => {
+    if (x.sid !== sid) return;
+    const ev = { id: x.id, stroke: x.stroke, pool: x.pool, distance: x.distance };
+    if (isPlan(x) && x.isTarget && x.targetSeconds > 0) out.push(Object.assign({ k: 'target' }, who, ev, { sec: x.targetSeconds }));
+    if (x.kind !== 'race' || scope === 'targets') return;
+    const c = buildRaceComparison(x), sec = raceTotal(x); if (!(sec > 0)) return;
+    const times = {}, sr = {};
+    // Splits the app filled in before v90 are not splits: only the time goes.
+    if (!(c && c.predicted)) shareKeys(x).forEach((k) => { if (x.times && x.times[k] > 0) times[k] = x.times[k]; });
+    Object.keys(x.sr || {}).forEach((k) => { if (+x.sr[k] > 0) sr[k] = +x.sr[k]; });
+    out.push(Object.assign({ k: 'race' }, who, ev, { sec, times, sr, date: x.date || '', meet: x.competition || '', round: x.round || 'Final' }));
+  });
+  return out;
+}
+function shareKeys(e) { return raceEntryFields(e.stroke, e.distance, e.pool).map((d) => d.key).filter((k) => k !== 'total'); }
+function shareSig(r) { return [r.sec.toFixed(2), r.date || '', Object.keys(r.times || {}).length].join('|'); }
+function shareSent() { try { return JSON.parse(localStorage.getItem(SHARE_SENT_KEY)) || null; } catch (e) { return null; } }
+function shareCount(rows) {
+  const t = rows.filter((r) => r.k === 'target').length, n = rows.length - t;
+  return [t && `${t} target${t === 1 ? '' : 's'}`, n && `${n} race${n === 1 ? '' : 's'}`].filter(Boolean).join(' and ');
+}
+function shareCsvText(rows) {
+  const lines = [['Type', 'Swimmer', 'Sex', 'Distance', 'Stroke', 'Pool', 'Time', 'Splits', 'Date', 'Meet', 'Round', SHARE_COL]];
+  rows.forEach((r) => lines.push([r.k === 'target' ? 'Target' : 'Race', r.name, r.sex === 'M' ? 'M' : 'W', r.distance, r.stroke, r.pool, formatTime(r.sec),
+    r.times ? shareKeys(r).filter((k) => r.times[k] > 0).map((k) => formatTime(r.times[k])).join(' / ') : '', r.date || '', r.meet || '', r.k === 'race' ? r.round : '', JSON.stringify(r)]));
+  return '\uFEFF' + lines.map((row) => row.map(csvCell).join(',')).join('\r\n');
+}
+function shareCardHtml() {
+  const rows = shareRows(); if (!rows.length) return '';
+  const last = shareSent(), fresh = rows.filter((r) => !last || last.sigs[r.id] !== shareSig(r));
+  const sub = !last ? 'Your coach adds them to their app. Your journal and notes stay with you.'
+    : fresh.length ? `${shareCount(fresh)} new since you sent it on ${niceDate(last.at)}.` : `Your coach has everything up to ${niceDate(last.at)}.`;
+  return `<button class="w-full mt-4 bg-white border border-slate-200 rounded-2xl p-4 text-left flex items-center gap-3 hover:border-cyan-300 active:scale-[0.99] transition" data-action="share-coach" data-share-card>
+      <span class="w-9 h-9 rounded-xl bg-cyan-50 text-cyan-700 flex items-center justify-center flex-shrink-0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></span>
+      <span class="flex-1 min-w-0"><span class="block font-semibold text-[15px] text-slate-800">Send to my coach</span><span class="block text-xs text-muted mt-0.5 leading-snug">${sub}</span></span>
+      ${last && fresh.length ? `<span class="text-[11px] font-bold text-white bg-cyan-600 rounded-full px-2 py-0.5 flex-shrink-0" data-share-new>${fresh.length}</span>` : '<span class="text-slate-300 text-xl leading-none flex-shrink-0">\u203a</span>'}
+    </button>`;
+}
+function shareStart() {
+  const all = shareRows(), tg = all.filter((r) => r.k === 'target');
+  if (!all.length) { showToast('Record a race or set a target first'); return; }
+  const both = tg.length && tg.length < all.length;
+  openSheet('Send to my coach', 'Makes a file your coach opens in Split Compass. Your race notes, journal and birth year are not in it.', [
+    { label: both ? 'Targets and races' : tg.length ? 'My targets' : 'My races', sub: shareCount(all) + (tg.length < all.length ? ', with the splits you timed.' : '.'), fn: () => shareSend(all) },
+    both && { label: 'Only my targets', sub: shareCount(tg) + '.', fn: () => shareSend(tg) },
+  ].filter(Boolean));
+}
+function shareSend(rows) {
+  const plain = selfName().normalize('NFD').replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '_') || 'swimmer';
+  const file = `split_compass_${plain}_${new Date().toISOString().slice(0, 10)}.csv`, text = shareCsvText(rows);
+  const done = (msg) => {
+    const was = shareSent(), sigs = Object.assign({}, was && was.sigs); rows.forEach((r) => { sigs[r.id] = shareSig(r); });
+    try { localStorage.setItem(SHARE_SENT_KEY, JSON.stringify({ at: new Date().toISOString().slice(0, 10), sigs })); } catch (e) {}
+    render(); showToast(msg);
+  };
+  const save = () => { downloadFile(file, text, 'text/csv'); done('Saved in your downloads. Now send that file to your coach.'); };
+  let f = null; try { f = new File([text], file, { type: 'text/csv' }); } catch (e) {}
+  if (!f || !navigator.share || !navigator.canShare || !navigator.canShare({ files: [f] })) { save(); return; }
+  navigator.share({ files: [f] }).then(() => done('Sent. Your coach opens the file in Import times.'), (e) => { if (!e || e.name !== 'AbortError') save(); });
+}
+
+// ----- The coach's side -----
+function isShareText(text) { return /swimmer file \(do not edit\)/i.test(String(text || '').slice(0, 600)); }
+// The file comes from someone else's phone: take only the fields we know, only with sane values.
+function parseShare(text) {
+  const rows = parseCsvText(text); if (!rows.length) return null;
+  const col = rows[0].findIndex((h) => /swimmer file \(do not edit\)/i.test(h)); if (col < 0) return null;
+  const str = (v, n) => String(v == null ? '' : v).replace(/&/g, ' and ').replace(/[<>"`]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
+  const num = (v) => (typeof v === 'number' && isFinite(v) && v > 0 && v < 3600 ? Math.round(v * 100) / 100 : 0);
+  let who = null; const targets = {}, races = [], seen = {};
+  rows.slice(1).forEach((r) => {
+    let o; try { o = JSON.parse(r[col] || ''); } catch (e) { return; }
+    if (!o || typeof o !== 'object' || !str(o.name, 80) || !str(o.sid, 40)) return;
+    if (!who) who = { sid: str(o.sid, 40), name: str(o.name, 80), sex: o.sex === 'M' ? 'M' : 'F', at: '' };
+    if (str(o.sid, 40) !== who.sid) return;
+    if (['Free', 'Back', 'Breast', 'Fly', 'IM'].indexOf(o.stroke) < 0 || ['SCM', 'LCM'].indexOf(o.pool) < 0) return;
+    if ([50, 100, 200, 400, 800, 1500].indexOf(o.distance) < 0 || !(num(o.sec) > 15)) return;
+    const e = { id: str(o.id, 40).replace(/[^\w-]/g, ''), stroke: o.stroke, pool: o.pool, distance: o.distance, sec: num(o.sec) };
+    if (!e.id || seen[e.id] || !predict(e.stroke, who.sex, e.pool, e.distance, e.sec)) return;
+    seen[e.id] = 1;
+    if (o.k === 'target') { targets[[e.distance, e.stroke, e.pool].join('|')] = e; return; }
+    if (o.k !== 'race') return;
+    e.times = {}; e.sr = {};
+    shareKeys(e).forEach((k) => { const v = num(o.times && o.times[k]); if (v) e.times[k] = v; });
+    ['first25', 'second25', 'last15'].concat(shareKeys(e)).forEach((k) => { const v = num(o.sr && o.sr[k]); if (v && v < 200) e.sr[k] = String(v); });
+    e.date = /^\d{4}-\d{2}-\d{2}$/.test(o.date || '') ? o.date : '';
+    e.meet = str(o.meet, 120); e.round = str(o.round, 20) || 'Final';
+    races.push(e);
+  });
+  return who ? { who, targets: Object.values(targets), races } : null;
+}
+const hasSplits = (t, e) => shareKeys(e).some((k) => t && t[k] > 0);
+// What this file would change for one swimmer. `kept` = the coach already said no to that value.
+function shareDiff(sh, sid) {
+  const d = { newT: [], difT: [], newR: [], fill: [], difR: [], same: 0 };
+  sh.targets.forEach((e) => {
+    const m = targetFor(sid, e.stroke, e.pool, e.distance);
+    if (!m) d.newT.push({ e }); else if (Math.abs(m.targetSeconds - e.sec) < 0.005 || m.kept === e.sec) d.same++; else d.difT.push({ e, m });
+  });
+  const mine = state.saved.filter((x) => x.kind === 'race' && x.sid === sid), used = new Set();
+  const ev = (x, e) => x.distance === e.distance && x.stroke === e.stroke && x.pool === e.pool;
+  const place = (e, m, own) => {
+    used.add(m.id);
+    const close = Math.abs(raceTotal(m) - e.sec) < 0.005;
+    if (own && !close && !m.official && m.kept !== e.sec) d.difR.push({ e, m });
+    else if (hasSplits(e.times, e) && !hasSplits(m.times, m)) d.fill.push({ e, m });
+    else d.same++;
+  };
+  const rest = [];
+  sh.races.forEach((e) => { const m = mine.find((x) => x.id === e.id && ev(x, e)); if (m) place(e, m, true); else rest.push(e); });
+  const pairs = [];
+  rest.forEach((e) => mine.forEach((m) => {
+    if (used.has(m.id) || !ev(m, e) || (m.date || '') !== e.date) return;
+    const g = Math.abs(raceTotal(m) - e.sec), tol = Math.min(1.5, Math.max(0.6, e.sec * 0.007));
+    if (g < 0.015 || (e.date && (m.round || 'Final') === e.round && g <= tol)) pairs.push({ e, m, g });
+  }));
+  const placed = new Set();
+  pairs.sort((a, b) => a.g - b.g).forEach((p) => { if (used.has(p.m.id) || placed.has(p.e)) return; placed.add(p.e); place(p.e, p.m, false); });
+  rest.forEach((e) => { if (!placed.has(e)) d.newR.push({ e }); });
+  return d;
+}
+function shareSwimmer(who) {        // the same phone again, or the only swimmer with that name
+  const x = state.saved.find((s) => s.from === who.sid || s.sid === who.sid);
+  return x ? x.sid : knownSid(who.name);
+}
+function openShare(text) {
+  if (SWIMMER) { showToast('That file is for your coach. To move your own data, use Back up and Restore.'); return; }
+  const sh = parseShare(text);
+  if (!sh || !(sh.targets.length + sh.races.length)) { showToast('Nothing to add in that file'); return; }
+  if (state.view !== 'roster') navigate('roster');
+  const sid = shareSwimmer(sh.who);
+  if (sid) shareReview(sh, sid); else shareWho(sh);
+}
+function shareWho(sh) {
+  const k = normName(sh.who.name).split(/\s+/), n = [...new Set(state.saved.map((x) => x.sid))].map((sid) => {
+    const w = normName(swimmerName(sid)).split(/\s+/);
+    return { sid, name: swimmerName(sid), s: (w.join(' ') === k.join(' ') ? 4 : 0) + (w[w.length - 1] === k[k.length - 1] ? 2 : 0) + (w[0] === k[0] ? 1 : 0) };
+  }).filter((x) => x.name).sort((a, b) => b.s - a.s || a.name.localeCompare(b.name));
+  const near = n.filter((x) => x.s >= 2).length;
+  const opt = (x) => { const t = swimmerTeam(x.sid), c = entriesOf(x.sid).length; return `<option value="${esc(x.sid)}">${esc(x.name)}${t ? ' \u00b7 ' + esc(t) : ''} (${c} saved)</option>`; };
+  const same = n.filter((x) => x.s >= 4).length;
+  const nm = esc(sh.who.name);
+  openSheet(`Who is ${nm}?`, `${same > 1 ? 'You have more than one swimmer with that name.' : 'Nobody on your list has that exact name.'} You will only be asked once.
+    ${n.length ? `<select class="w-full mt-3 min-h-[44px] rounded-xl border border-slate-300 bg-white px-3 text-[15px] text-slate-800" data-share-pick aria-label="Swimmer on your list"><option value="">Pick from your list\u2026</option>${n.map(opt).join('')}</select>` : ''}`, [
+    n.length && { label: 'It\u2019s the swimmer picked above', sub: near ? 'The closest names are at the top of the list.' : 'For a nickname or a different spelling.', fn: () => { if (pick && pick.value) shareReview(sh, pick.value); else { shareWho(sh); showToast('Pick a swimmer from the list first'); } } },
+    { label: `Add ${nm} as a new swimmer`, sub: shareCount(sh.targets.map(() => ({ k: 'target' })).concat(sh.races)) + '.', fn: () => shareReview(sh, null) },
+  ].filter(Boolean));
+  const pick = document.querySelector('[data-share-pick]');
+}
+function shareReview(sh, sid) {
+  const d = shareDiff(sh, sid), nm = esc(sh.who.name), first = nm.split(' ')[0];
+  const evn = (e) => `${e.distance} ${e.stroke} ${e.pool}`, t = (v) => `<b class="mono text-slate-800">${formatTime(v)}</b>`;
+  const row = (a, b, mark) => `<div class="flex items-baseline justify-between gap-3 py-1.5 border-b border-slate-100"${mark ? ` data-share-${mark}` : ''}><span>${a}</span><span class="text-right">${b}</span></div>`;
+  const cap = (l, f) => l.slice(0, 5).map(f).join('') + (l.length > 5 ? row(`and ${l.length - 5} more`, '') : '');
+  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  if (!(d.newT.length + d.difT.length + d.newR.length + d.fill.length + d.difR.length)) { shareOpenSwimmer(sid); showToast(`Nothing new from ${sh.who.name}. You already have it all.`); return; }
+  const dif = d.difT.length + d.difR.length, adds = d.newT.length + d.newR.length + d.fill.length;
+  const body = `<div class="text-[13px] text-slate-600 mt-3">
+    ${cap(d.newT, ({ e }) => row(`New target, ${evn(e)}`, t(e.sec), 'newt'))}
+    ${cap(d.difT, ({ e, m }) => row(`Target, ${evn(e)}`, `${t(e.sec)}, you have ${formatTime(m.targetSeconds)}`, 'dift'))}
+    ${cap(d.difR, ({ e, m }) => row(`Race, ${evn(e)}${e.date ? ', ' + niceDate(e.date) : ''}`, `${t(e.sec)}, you have ${formatTime(raceTotal(m))}`, 'difr'))}
+    ${cap(d.newR, ({ e }) => row(`New race, ${evn(e)}${e.date ? ', ' + niceDate(e.date) : ''}`, t(e.sec), 'newr'))}
+    ${d.fill.length ? row(`Splits for ${plural(d.fill.length, 'race')} you already have`, '', 'fill') : ''}
+    ${d.same ? row(`Already here`, String(d.same), 'same') : ''}</div>`;
+  const go = (o) => () => shareApply(sh, sid, d, o);
+  const to = sid ? swimmerName(sid) : '';
+  openSheet(`From ${nm}`, (sid ? (normName(to) === normName(sh.who.name) ? '' : `Goes to <b>${esc(to)}</b> on your list.`) : 'A new swimmer on your list.') + body, [
+    dif && { label: adds ? `Add, and use ${first}\u2019s where they differ` : `Use ${first}\u2019s`, sub: `Replaces ${plural(dif, 'time')} of yours.`, fn: go({ dif: true, races: true }) },
+    dif && adds && { label: 'Add, but keep mine where they differ', sub: 'Yours stay. You will not be asked about these again.', fn: go({ dif: false, races: true }) },
+    dif && !adds && { label: 'Keep mine', sub: 'You will not be asked about these again.', fn: go({ dif: false, races: true }) },
+    !dif && { label: 'Add', sub: [d.newT.length && plural(d.newT.length, 'target'), d.newR.length && plural(d.newR.length, 'race'), d.fill.length && `splits for ${plural(d.fill.length, 'race')}`].filter(Boolean).join(', ') + '.', fn: go({ dif: true, races: true }) },
+    !dif && d.newT.length && (d.newR.length + d.fill.length) && { label: 'Add only the targets', sub: 'Leave the races out.', fn: go({ dif: true, races: false }) },
+    sid && { label: `This is a different ${first}`, sub: 'Pick someone else, or add a new swimmer.', fn: () => shareWho(sh) },
+  ].filter(Boolean));
+}
+function shareApply(sh, sid, d, o) {
+  const isNew = !sid; if (isNew) sid = state.saved.some((x) => x.sid === sh.who.sid) ? newSid() : sh.who.sid;
+  const nm = isNew ? sh.who.name : swimmerName(sid), sx = isNew ? sh.who.sex : swimmerSex(sid), tm = isNew ? '' : swimmerTeam(sid);
+  const base = (e) => {
+    const x = { id: state.saved.some((y) => y.id === e.id) ? e.id.slice(0, 2) + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) : e.id,
+      sid, name: nm, sex: sx, stroke: e.stroke, pool: e.pool, distance: e.distance, targetSeconds: e.sec, from: sh.who.sid };
+    if (tm) x.team = tm; return x;
+  };
+  const own = (r, e) => { r.times = Object.assign({ target: e.sec }, e.times); if (!hasSplits(e.times, e) || (e.stroke !== 'IM' && e.distance >= 400)) r.times.total = e.sec; r.targetSeconds = e.sec; r.sr = Object.assign({}, e.sr); r.typed = 1; };
+  let nt = 0, nr = 0, ns = 0, nu = 0;
+  d.newT.forEach(({ e }) => { state.saved.push(Object.assign(base(e), { kind: 'plan', isTarget: true })); nt++; });
+  d.difT.forEach(({ e, m }) => { if (o.dif) { m.targetSeconds = e.sec; m.from = sh.who.sid; delete m.kept; nu++; } else m.kept = e.sec; });
+  if (o.races) {
+    d.newR.forEach(({ e }) => { const r = Object.assign(base(e), { kind: 'race', competition: e.meet, round: e.round, date: e.date, notes: '' }); own(r, e); state.saved.push(r); nr++; });
+    d.difR.forEach(({ e, m }) => { if (o.dif) { own(m, e); m.date = e.date || m.date; delete m.kept; nu++; } else m.kept = e.sec; });
+    d.fill.forEach(({ e, m }) => {          // their splits, your time
+      const T = raceTotal(m), c = { seconds: T, anyRound: 1, competition: e.meet };
+      m.times = Object.assign({}, e.times, { target: T }); applyOfficial(m, c); m.typed = 1;
+      if (!Object.keys(m.sr || {}).length) m.sr = Object.assign({}, e.sr);
+      if (/^Imported/.test(m.notes || '')) m.notes = 'Imported, with splits sent by the swimmer';
+      m.from = sh.who.sid; ns++;
+    });
+  }
+  const any = state.saved.find((x) => x.sid === sid); if (any && !state.saved.some((x) => x.from === sh.who.sid)) any.from = sh.who.sid;
+  persistSaved(); shareOpenSwimmer(sid);
+  const w = (n, a) => n && `${n} ${a}${n === 1 ? '' : 's'}`;
+  const what = [w(nt, 'target'), w(nr, 'race')].filter(Boolean);
+  showToast([what.length && `Added ${what.join(' and ')}`, ns && `splits for ${w(ns, 'race')}`, nu && `updated ${w(nu, 'time')}`].filter(Boolean).join(', ').replace(/^./, (c) => c.toUpperCase()) + (nt + nr + ns + nu ? ` for ${nm}` : 'Kept yours'));
+}
+function shareOpenSwimmer(sid) { if (!sid) { render(); return; } state.savedSid = sid; navigate('saved-swimmer'); }
+
 function triggerImport() {
   const inp = document.createElement('input');
   inp.type = 'file'; inp.accept = '.csv,.json,text/csv,application/json,text/plain'; inp.style.display = 'none';
@@ -2573,6 +2809,7 @@ function isBackupText(text) {
 // Used by the results importers: a backup dropped there goes to Restore instead of coming back
 // as "0 swims ready, 1,250 unreadable rows".
 function routeBackup(text) {
+  if (isShareText(text)) { openShare(text); return true; }
   if (!isBackupText(text)) return false;
   navigate('roster');
   importBackupData(text);
@@ -2598,6 +2835,7 @@ function takeOverId(arr) {
   return true;
 }
 function importBackupData(text, mode) {
+  if (isShareText(text)) { openShare(text); return; }
   let data;
   try { data = JSON.parse(String(text).replace(/^﻿/, '')); }
   catch (e) { data = backupFromCsv(text); }            // the CSV backup (2026-11-04), or an older .json
@@ -2657,6 +2895,7 @@ function deleteEvent(id) {
   if (!entry) return;
   const label = entry.kind === 'race' ? `${entry.distance} ${entry.stroke} ${entry.pool}, ${formatTime(raceTotal(entry))}${meetLabel(entry) ? ', ' + meetLabel(entry) : ''}${entry.date ? ', ' + niceDate(entry.date) : ''}`
     : entry.kind === 'fifty' ? `50 m ${entry.stroke} splits`
+    : entry.kind === 'parts' ? `${entry.distance} ${entry.stroke} breakdown`
     : entry.kind === 'adjacent' ? `${entry.distance} m ${entry.stroke} adjacent`
     : entry.kind === 'convert' ? `${entry.distance} m ${entry.stroke} conversion`
     : entry.kind === 'eff' ? `${entry.stroke} efficiency test`
@@ -2808,6 +3047,7 @@ function drawScreen() {
     case 'converter': html = renderConverter(); break;
     case 'efficiency': html = renderEfficiency(); break;
     case 'fifty': html = renderFifty(); break;
+    case 'breakdown': html = renderBreakdown(); break;
     case 'adjacent': html = renderAdjacent(); break;
     case 'trends': html = renderTrends(); break;
     case 'progress': html = renderProgress(); break;
@@ -2821,7 +3061,7 @@ function drawScreen() {
     case 'recording': html = SWIMMER ? '' : renderRecording(); break;
     case 'training-splits': html = renderTrainingSplits(); break;
     case 'goals': html = renderGoals(); break;
-    case 'swim-like': html = SWIMMER ? renderSwimLike() : renderRoster(); break;
+    case 'swim-like': html = SWIMMER || FULL ? renderSwimLike() : renderRoster(); break;
     case 'standards': html = renderStandards(); break;
     case 'team-standards': html = renderTeamStandards(); break;
     case 'other-tools': html = renderOtherTools(); break;
@@ -2955,11 +3195,17 @@ function drawScreen() {
     const sync = () => {
       const m = parseInt(mn.value || '0', 10) || 0, s = parseInt(sc.value || '0', 10) || 0, h = parseInt(hh.value || '0', 10) || 0;
       setSeconds(m * 60 + s + h / div);
-      if (box) box.innerHTML = resultHtml();
+      const v = m * 60 + s + h / div;
+      // Leaving the time box used to redraw the results, and with them the box being tapped (v93).
+      if (box && v !== drawn) { box.innerHTML = resultHtml(); drawn = v; }
     };
+    let drawn = (parseInt(mn.value || '0', 10) || 0) * 60 + (parseInt(sc.value || '0', 10) || 0) + (parseInt(hh.value || '0', 10) || 0) / div;
     [mn, sc, hh].forEach((el) => {
       el.addEventListener('focus', () => el.select());
+      el.addEventListener('pointerdown', () => { el._typed = false; });
+      el.addEventListener('click', () => setTimeout(() => { if (document.activeElement === el && !el._typed) el.select(); }, 0));
       el.addEventListener('input', () => {
+        el._typed = true;
         const mcap = +mn.getAttribute('maxlength') || 2;
         el.value = el.value.replace(/\D/g, '').slice(0, el === hh ? cap : el === mn ? mcap : 2);
         if (el === sc && +el.value > 59) { el.value = ''; showToast('Seconds go up to 59'); }
@@ -2975,6 +3221,7 @@ function drawScreen() {
     });
   };
   bindSegTime('[data-fmin]', '[data-fsec]', '[data-fhh]', (v) => { state.fiftyForm.seconds = v; }, '#fifty-result', fiftyResultHtml);
+  if (FULL && state.view === 'breakdown') { bindSegTime('[data-bmin]', '[data-bsec]', '[data-bhh]', (v) => { state.bdForm.seconds = v; bdPaint(); }); bdBind(host); }
   bindSegTime('[data-amin]', '[data-asec]', '[data-ahh]', (v) => { state.adjForm.seconds = v; }, '#adj-result', adjResultHtml);
   bindSegTime('[data-emin]', '[data-esec]', '[data-ehh]', (v) => { state.effForm.t = v; }, '#eff-result', effResultHtml);
   bindSegTime('[data-gmin]', '[data-gsec]', '[data-ghh]', (v) => { state.goalForm.sec = v; });
@@ -2983,7 +3230,7 @@ function drawScreen() {
     const k = el.getAttribute('data-goal-f');
     el.addEventListener('input', () => {
       const ev = goalEventFor(state.goalForm.ev); if (!ev) return;
-      const rec = goalRec(selfSid(), ev, true); if (!rec) return;
+      const rec = goalRec(goalSid(), ev, true); if (!rec) return;
       const g = (rec.goals[state.goalForm.term] = rec.goals[state.goalForm.term] || {});
       g[k] = el.value;
       persistSaved();
@@ -2992,7 +3239,7 @@ function drawScreen() {
   // Tool "save to swimmer" name inputs → the tool form's .name (silent, keeps focus).
   host.querySelectorAll('[data-toolname]').forEach((el) => {
     const k = el.getAttribute('data-form');
-    const form = k === 'conv' ? state.convForm : k === 'fifty' ? state.fiftyForm : k === 'eff' ? state.effForm : state.adjForm;
+    const form = k === 'conv' ? state.convForm : k === 'fifty' ? state.fiftyForm : k === 'eff' ? state.effForm : k === 'bd' ? state.bdForm : state.adjForm;
     const parent = el.parentElement; if (parent) parent.style.position = 'relative';
     const box = document.createElement('div');
     box.className = 'hidden';
@@ -3023,6 +3270,7 @@ function drawScreen() {
       const match = state.saved.filter(s => s.name === nm);
       if (match.length) form.sid = match[match.length - 1].sid;
       box.classList.add('hidden');
+      if (k === 'bd') { form.sex = swimmerSex(form.sid); render(); }          // their saved races appear
     });
   });
   const effDateEl = host.querySelector('[data-eff-date]');
@@ -3034,21 +3282,20 @@ function drawScreen() {
   const fiftyDateEl = host.querySelector('[data-fifty-date]');
   if (fiftyDateEl) fiftyDateEl.addEventListener('input', () => { state.fiftyForm.date = fiftyDateEl.value; });
   // 50 m "best time" inputs — delegated on the (persistent) result box so listeners survive its
-  // live innerHTML updates. Store on input; recompute Δ% + colours on focus-out.
+  // live innerHTML updates. Store on input and touch up only what depends on it: never a redraw,
+  // which would throw away the box the finger has just landed on (v93).
   const fr = host.querySelector('#fifty-result');
   if (fr && !fr._bestBound) {
     fr._bestBound = true;
     fr.addEventListener('input', (e) => {
       const el = e.target.closest('[data-best],[data-fifty-cp],[data-fifty-sr],[data-fifty-sc]'); if (!el) return;
-      const v = parseFloat(el.value); const empty = el.value.trim() === '';
+      const v = parseFloat(el.value.replace(',', '.')); const empty = el.value.trim() === '';
       const put = (obj, key) => { if (empty) delete obj[key]; else if (!isNaN(v)) obj[key] = v; };
       if (el.hasAttribute('data-best')) put(state.fiftyForm.best, el.getAttribute('data-best'));
       else if (el.hasAttribute('data-fifty-cp')) put(state.fiftyForm.best, el.getAttribute('data-fifty-cp'));
       else if (el.hasAttribute('data-fifty-sr')) put(state.fiftyForm.sr = (state.fiftyForm.sr || {}), el.getAttribute('data-fifty-sr'));
       else if (el.hasAttribute('data-fifty-sc')) put(state.fiftyForm.sc = (state.fiftyForm.sc || {}), el.getAttribute('data-fifty-sc'));
-    });
-    fr.addEventListener('focusout', (e) => {
-      if (e.target.closest('[data-best],[data-fifty-cp],[data-fifty-sr],[data-fifty-sc]')) fr.innerHTML = fiftyResultHtml();
+      fiftyTouchUp(fr);
     });
   }
   const er = host.querySelector('#eff-result');
@@ -3057,7 +3304,7 @@ function drawScreen() {
     er.addEventListener('input', (e) => {
       const el = e.target.closest('[data-eff-in]'); if (!el) return;
       const p = el.getAttribute('data-eff-in').split(':'); // a:<test>:t|s (whole test) or c:<mark>:t|s (race-map checkpoint)
-      const vv = parseFloat(el.value); const val = (el.value.trim() === '' || isNaN(vv)) ? null : vv;
+      const vv = parseFloat(el.value.replace(',', '.')); const val = (el.value.trim() === '' || isNaN(vv)) ? null : vv;
       const f = state.effForm;
       if (p[0] === 'a') {
         const a = (f.acts = f.acts || {}); const rec = (a[p[1]] = a[p[1]] || {});
@@ -3069,8 +3316,6 @@ function drawScreen() {
         const cell = er.querySelector('#effcp-' + p[1]); if (cell) cell.innerHTML = effCpResult(parseInt(p[1], 10));
       }
     });
-    // Re-render only when focus leaves the result box entirely - tabbing between segment inputs keeps focus alive.
-    er.addEventListener('focusout', (e) => { if (e.relatedTarget && er.contains(e.relatedTarget)) return; er.innerHTML = effResultHtml(); });
   }
   // Race-entry segmented time boxes (min:sec.hh) — one group per row, keyed into state.raceForm.times.
   host.querySelectorAll('[data-tkey]').forEach((grp) => {
@@ -3682,6 +3927,7 @@ function renderSwimmerHome() {
         races.length && [ICON_LIKE, 'Who do you swim like?', 'World finalists who race the way you do', '', 'swim-like'],
         [ICON_FLAG, 'Compare to standards', 'Olympic, Trials, U SPORTS cuts', '', 'standards'],
       ])}
+      ${shareCardHtml()}
       ${dataCardHtml(false)}
     </div>
     <div class="text-center text-[11px] text-faint py-2 flex-shrink-0">\u00a9 2026 Ga\u00ebl Chaubet \u00b7 All rights reserved</div>`;
@@ -3750,6 +3996,7 @@ function dataCardHtml(coach) {
         <div class="text-xs text-muted mt-0.5 mb-3">${age}</div>
         <div class="grid ${coach ? 'grid-cols-3' : 'grid-cols-2'} gap-2">${b('backup-json', 'Back up')}${b('import-json', 'Restore')}${coach ? b('export-csv', 'Download CSV') : ''}</div>
         <div class="flex items-center justify-center gap-1 mt-2 -mb-2">${l('switch-version', 'Switch version', 'text-slate-600 hover:text-cyan-700')}${coach && n ? l('clear-all', 'Clear all data', 'text-rose-600 hover:text-rose-700') : ''}</div>
+        <div class="text-center text-[11px] text-muted mt-3 pt-3 border-t border-slate-200" data-version>Version ${APP_VERSION} \u00b7 <a class="font-semibold text-slate-600" href="privacy.html">Privacy</a> \u00b7 <a class="font-semibold text-slate-600" href="support.html">Help</a></div>
       </div>`;
 }
 
@@ -3947,6 +4194,14 @@ function renderSavedSwimmer() {
       ${editing ? delBtn(s.id, 'adjacent') : arrow('Neighbours →')}
     </div>`).join('');
 
+  const partRows = all.filter((s) => s.kind === 'parts').slice().reverse().map((s) => `
+    ${rowOpen(s.id)}
+      <div class="flex-1 min-w-0">
+        <div class="font-semibold text-[15px]">${s.distance} ${s.stroke} <span class="mono text-slate-700">${formatTime(s.seconds)}</span></div>
+        <div class="text-xs text-muted mt-0.5">LCM${s.date ? ' \u00b7 ' + niceDate(s.date) : ''}</div>
+      </div>
+      ${editing ? delBtn(s.id, 'race breakdown') : arrow('Open \u2192')}
+    </div>`).join('');
   const fiftyRows = fifties.slice().reverse().map(s => `
     ${rowOpen(s.id)}
       <div class="flex-1 min-w-0">
@@ -4046,12 +4301,16 @@ function renderSavedSwimmer() {
       races.length && [ICON_BEST, 'Best times', 'Fastest in each event',
         bestTimesFor(sid, { mode: 'all' }).length + ' events', 'best-times'],
       hasProgress(sid) && [ICON_TREND, 'Progress over time', 'How the times are trending', '', 'progress'],
-    ])}</div>` : ''}
+      FULL && [ICON_GOAL, 'Goals', 'Short, season and long term', '', 'goals'],
+      FULL && races.length && [ICON_SPLITS, 'Training splits', 'Pace for every event', '', 'training-splits'],
+      FULL && races.length && [ICON_LIKE, 'Who do you swim like?', 'World finalists who race the same way', '', 'swim-like'],
+    ])}${FULL ? `<button class="w-full min-h-[40px] text-[12px] font-semibold ${meSid() === sid ? 'text-slate-500' : 'text-cyan-700'}" data-action="this-is-me">${meSid() === sid ? 'This is me: the race journal is on. Turn off' : 'This is me: turn on the race journal'}</button>` : ''}</div>` : ''}
     <div class="px-5 pb-2 flex flex-wrap gap-2">
       <button class="bg-cyan-600 text-white rounded-xl px-3 py-2 text-xs font-semibold hover:bg-cyan-700 active:scale-[0.99] transition" data-action="add-race">+ Record Race</button>
       <button class="bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 active:scale-[0.99] transition" data-action="add-event">+ Set target time</button>
       ${PUBLIC_BUILD ? '' : `<button class="bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 active:scale-[0.99] transition" data-action="add-adjacent">+ Adjacent</button>
       <button class="bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 active:scale-[0.99] transition" data-action="add-fifty">+ 50 m</button>
+      <button class="bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 active:scale-[0.99] transition" data-action="add-breakdown">+ Breakdown</button>
       <button class="bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 active:scale-[0.99] transition" data-action="add-convert">+ Conversion</button>
       <button class="bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 active:scale-[0.99] transition" data-action="add-eff">+ Efficiency</button>`}
     </div>
@@ -4060,6 +4319,7 @@ function renderSavedSwimmer() {
       ${editing ? section('Record Races', raceRowsHtml, true) : ''}
       ${editing ? section('Season targets', predRows, true) : ''}
       ${section('Adjacent events', adjRows)}
+      ${section('Race breakdowns', partRows)}
       ${section('50 m LCM splits', fiftyRows)}
       ${section('Course conversions', convRows)}
       ${section('Efficiency tests', effRows)}
@@ -4305,8 +4565,8 @@ function isoWeekKey(dateStr) {
   const wk = Math.ceil((((t - yStart) / 86400000) + 1) / 7);
   return t.getUTCFullYear() + '-W' + String(wk).padStart(2, '0');
 }
-function fiftyFatigue(sid) {
-  const es = entriesOf(sid).filter((s) => s.kind === 'fifty' && s.seconds > 0 && s.date);
+function fiftyFatigue(sid, stroke) {
+  const es = entriesOf(sid).filter((s) => s.kind === 'fifty' && s.seconds > 0 && s.date && (!stroke || s.stroke === stroke));
   if (es.length < 2) return null;
   const byWk = {};
   es.forEach((s) => { const k = isoWeekKey(s.date); if (k) (byWk[k] = byWk[k] || []).push(s); });
@@ -4326,8 +4586,8 @@ function fiftyFatigue(sid) {
   const latest = testable[testable.length - 1];
   return { streak, latestPct: flagged[latest].pct };
 }
-function fatigueNote(sid, mode) {
-  const f = fiftyFatigue(sid); if (!f) return '';
+function fatigueNote(sid, mode, stroke) {
+  const f = fiftyFatigue(sid, stroke); if (!f) return '';
   const strong = f.streak >= 2;
   if (mode === 'chip') {
     const cls = strong ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800';
@@ -4405,7 +4665,7 @@ function renderProgress() {
         <div class="font-semibold text-[15px]">${g.sig}</div>${deltaHtml}
       </div>
       <div class="text-[11px] text-muted mt-0.5">${PROG_KINDS[g.kind]} · ${n} ${n === 1 ? 'entry' : 'entries'}${bestTxt} · tap to open</div>
-      ${g.kind === 'fifty' ? fatigueNote(sid, 'chip') : ''}
+      ${g.kind === 'fifty' ? fatigueNote(sid, 'chip', g.entries[0].stroke) : ''}
     </div>`;
   }).join('');
   return `
@@ -4469,7 +4729,7 @@ function renderProgressGroup() {
     <div class="statusbar"></div>
     ${screenHeader({ title: `${g.sig}`, sub: `${name} · ${win !== 'all' ? entries.length + ' of ' + allEntries.length + ' entries' : allEntries.length + (allEntries.length === 1 ? ' entry' : ' entries')}`, exports: [['csv-page', 'Download CSV']] })}
     <div class="scrollable px-5 py-3 space-y-3 bg-slate-50">
-      ${g.kind === 'fifty' ? fatigueNote(sid, 'banner') : ''}
+      ${g.kind === 'fifty' ? fatigueNote(sid, 'banner', (allEntries[0] || {}).stroke) : ''}
       ${winToggle}
       <div class="bg-white border border-slate-200 rounded-2xl p-4">
         <div class="flex items-baseline justify-between mb-0.5"><div class="font-semibold text-[15px]">${selM.label || ''}</div><div class="text-[11px] text-faint">${selHb ? 'higher = better' : 'tap a row'}</div></div>
@@ -4753,7 +5013,7 @@ function renderConverter() {
       <div class="bg-white border border-slate-200 rounded-2xl p-4">
         <div class="label-cap mb-2 text-muted">Save to a swimmer</div>
         <div class="flex gap-2">
-          <input data-toolname data-form="conv" value="${(c.name || '').replace(/"/g, '&quot;')}" placeholder="Swimmer name" class="flex-1 bg-slate-100 rounded-xl px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-cyan-300" />
+          <input data-toolname data-form="conv" value="${(c.name || '').replace(/"/g, '&quot;')}" placeholder="Swimmer name" class="flex-1 min-w-0 bg-slate-100 rounded-xl px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-cyan-300" />
           <button class="px-4 py-2.5 bg-cyan-600 text-white rounded-xl text-sm font-semibold hover:bg-cyan-700 active:scale-95 transition" data-action="save-conv">${state.reviewId ? 'Update' : 'Save'}</button>
         </div>
       </div>
@@ -5015,7 +5275,7 @@ function fiftyHistory(form) {
   const sid = form && form.sid;
   const nm = (form && form.name || '').trim();
   return state.saved
-    .filter((s) => s.kind === 'fifty' && s.id !== state.reviewId &&
+    .filter((s) => s.kind === 'fifty' && s.id !== state.reviewId && s.id !== form.savedId && s.stroke === form.stroke &&
       (sid ? s.sid === sid : (nm && (s.name || '').trim() === nm)))
     .sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
 }
@@ -5066,6 +5326,105 @@ function fiftyReadinessCard(form, todayT) {
     <div class="text-[11px] mt-0.5 opacity-80">${parts.join(' \u00b7 ')}${r.isBest ? '' : ` \u00b7 best ${r.bestPrev.toFixed(2)}`}</div>
   </div>`;
 }
+// ----- 50 m tests: draft, stroke change, save (v93) -----
+const FIFTY_DRAFT_KEY = 'sc_fifty_draft';
+function fiftyTyped(f) { return [f.best, f.sr, f.sc].some((o) => Object.keys(o || {}).length > 0); }
+function fiftySig(f) { return JSON.stringify([f.seconds, f.best || {}, f.sr || {}, f.sc || {}]); }
+function fiftyClear() { Object.assign(state.fiftyForm, { seconds: 0, best: {}, sr: {}, sc: {}, name: '', sid: undefined, savedId: null, savedSig: null, savedName: null }); state.fiftyOpen = {}; }
+function fiftyDraftSave() {
+  if (state.view !== 'fifty' || state.reviewId) return;
+  const f = state.fiftyForm;
+  try {
+    if ((f.seconds > 0 || fiftyTyped(f)) && f.savedSig !== fiftySig(f)) localStorage.setItem(FIFTY_DRAFT_KEY, JSON.stringify({ at: Date.now(), form: f }));
+    else localStorage.removeItem(FIFTY_DRAFT_KEY);
+  } catch (e) {}
+}
+function fiftyDraftOpen(sid) {
+  let d = null; try { d = JSON.parse(localStorage.getItem(FIFTY_DRAFT_KEY) || 'null'); } catch (e) {}
+  if (!d || !d.form || Date.now() - d.at > 864e5 || (sid && d.form.sid !== sid)) return;     // a day old, or somebody else's
+  state.fiftyForm = Object.assign({ best: {}, sr: {}, sc: {} }, d.form);
+  showToast('Your unsaved test is back');
+}
+document.addEventListener('input', () => setTimeout(fiftyDraftSave, 0));
+document.addEventListener('click', () => setTimeout(fiftyDraftSave, 0));
+function fiftyStroke(st) {
+  const f = state.fiftyForm; if (st === f.stroke) return;
+  const saved = f.savedId && f.savedSig === fiftySig(f);
+  const go = (keep) => () => {
+    if (!keep) Object.assign(f, { seconds: 0, best: {}, sr: {}, sc: {} });
+    Object.assign(f, { stroke: st, savedId: null, savedSig: null, savedName: null }); render();
+  };
+  if (saved) { go(false)(); return; }                         // that test is safe: the new stroke starts empty
+  if (!fiftyTyped(f) || state.reviewId) { go(true)(); return; } // only the time so far, or a saved test being corrected
+  openSheet(`Change to ${st}?`, `You have typed ${f.stroke} splits that are not saved.`, [
+    { label: `They are ${st}`, sub: 'Keep every number and change the stroke.', fn: go(true) },
+    { label: `Start ${st} empty`, sub: `Clears the ${f.stroke} times. To keep them, cancel and save first.`, danger: 1, fn: go(false) }]);
+}
+function fiftyOdd(f, sid) {
+  const T = f.seconds, pts = waPoints(T, f.stroke, 50, 'LCM', f.sex), out = [];
+  const past = sid ? state.saved.filter((x) => x.sid === sid && x.stroke === f.stroke && x.id !== state.reviewId && x.id !== f.savedId) : [];
+  const ts = past.map((x) => (x.kind === 'fifty' ? x.seconds : x.kind === 'race' && x.distance === 50 && x.pool === 'LCM' ? raceTotal(x) : 0)).filter((v) => v > 0);
+  const best = ts.length ? Math.min(...ts) : 0;
+  if (pts != null && pts > 1040) out.push(`${formatTime(T)} is faster than the world record.`);
+  else if (best && (T > best * 1.25 || T < best * 0.9)) out.push(`${formatTime(T)}: the best so far is ${formatTime(best)}.`);
+  else if (!best && pts != null && pts < 40) out.push(`${formatTime(T)} is very slow for this event.`);
+  const long = Object.keys(f.best || {}).filter((k) => k !== 'cp50' && f.best[k] > T);
+  if (long.length) out.push(`${long.length === 1 ? 'One split is' : long.length + ' splits are'} longer than the whole 50 (${long.map((k) => f.best[k]).join(', ')}).`);
+  return out;
+}
+function saveFifty() {
+  const f = state.fiftyForm, nm = (f.name || '').trim();
+  if (!nm) { showToast('Add a swimmer name to save'); return; }
+  if (!f.seconds) { showToast('Enter a time first'); return; }
+  const sid0 = f.sid || knownSid(nm), odd = fiftyOdd(f, sid0);
+  if (odd.length && !confirm(`${odd.join('\n')}\n\nOK = save it\nCancel = go back and fix it`)) return;
+  if (f.savedId && normName(f.savedName) !== normName(nm)) {
+    if (f.savedSig === fiftySig(f) && !confirm(`These are the times you just saved for ${f.savedName}.\n\nOK = save them for ${nm} too\nCancel = go back`)) return;
+    f.savedId = null;
+  }
+  const store = (id) => {
+    const e = { id: id || 'ff' + Date.now().toString(36), sid: resolveSid(f), kind: 'fifty', name: nm, stroke: f.stroke, sex: f.sex, distance: 50, seconds: f.seconds,
+      best: { ...(f.best || {}) }, sr: { ...(f.sr || {}) }, sc: { ...(f.sc || {}) }, date: f.date || new Date().toISOString().slice(0, 10) };
+    let upd;
+    const i = id ? state.saved.findIndex((x) => x.id === id) : -1;
+    if (i >= 0) { state.saved[i] = e; persistSaved(); upd = true; } else upd = upsertSaved(e);
+    if (!state.reviewId) Object.assign(f, { savedId: e.id, savedSig: fiftySig(f), savedName: nm, sid: e.sid });
+    fiftyDraftSave(); render(); showToast(`${upd ? 'Updated' : 'Saved'} ${nm} \u00b7 50 ${f.stroke} ${formatTime(f.seconds)}`);
+  };
+  const old = !state.reviewId && f.savedId ? state.saved.find((x) => x.id === f.savedId) : null;
+  if (!old) { store(); return; }
+  if (Math.abs(old.seconds - f.seconds) < 0.005) { store(old.id); return; }       // the same test, with more filled in
+  openSheet('Another test, or a correction?', `${esc(nm)}\u2019s ${formatTime(old.seconds)} is already saved.`, [
+    { label: `Correct it to ${formatTime(f.seconds)}`, sub: 'The saved test is changed.', fn: () => store(old.id) },
+    { label: 'Save as a new test', sub: 'Keeps both.', fn: () => { f.savedId = null; store(); } }]);
+}
+function fiftyUwHtml() {
+  const f = state.fiftyForm, best = f.best || {}, uk = uwKuw[f.stroke], uwDist = uk ? uk.dist : 15, swDist = 15;
+  // Underwater vs surface-swim over the same distance (the swimmer's own two times).
+  const uwActual = best.uwt > 0 ? best.uwt : null;
+  const swActual = best.sw15 > 0 ? best.sw15 : null;
+  let uwCompare = '';
+  if (uwActual != null && swActual != null) {
+    if (uwDist === swDist) {
+      const diff = swActual - uwActual; const faster = diff >= 0;
+      uwCompare = `<div class="rounded-2xl px-4 py-3 text-center text-sm font-semibold ${faster ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-700'}">Underwater is <span class="mono">${Math.abs(diff).toFixed(1)} s</span> ${faster ? 'faster than' : 'slower than'} swimming ${swDist} m${faster ? ' — a weapon' : ' — break out earlier / train UW'}</div>`;
+    } else {
+      uwCompare = `<div class="rounded-2xl px-4 py-3 text-center text-sm bg-slate-50 text-slate-600">Underwater ${uwDist} m <span class="mono font-semibold">${uwActual.toFixed(1)}</span> · Swim ${swDist} m <span class="mono font-semibold">${swActual.toFixed(1)}</span> <span class="text-faint">— different distances</span></div>`;
+    }
+  } else if (uwActual != null || swActual != null) {
+    uwCompare = `<div class="text-center text-[11px] text-muted">Enter both Underwater and Swim (Today column) to compare.</div>`;
+  }
+  return uwCompare;
+}
+// What a typed split changes on the screen: the green Best and the underwater line.
+function fiftyTouchUp(box) {
+  const f = state.fiftyForm, pb = fiftyBestMap(fiftyHistory(f)), best = f.best || {};
+  box.querySelectorAll('[data-pbcell]').forEach((c) => {
+    const k = c.getAttribute('data-pbcell'), on = best[k] > 0 && pb[k] != null && best[k] <= pb[k];
+    ['text-emerald-700', 'font-bold'].forEach((x) => c.classList.toggle(x, on)); c.classList.toggle('text-slate-500', !on);
+  });
+  const u = box.querySelector('[data-uwc]'); if (u) { u.innerHTML = fiftyUwHtml(); u.classList.toggle('hidden', !u.innerHTML); }
+}
 function fiftyResultHtml() {
   const f = state.fiftyForm;
   const T = Math.max(0, f.seconds || 0);
@@ -5092,8 +5451,8 @@ function fiftyResultHtml() {
   const uk = uwKuw[f.stroke]; const uwTarget = uk ? uk[f.sex] * T : null; const uwDist = uk ? uk.dist : 15;
   const cp = {
     '15 m': rr.r15 * T, '20 m': rr.r15 * T + rr.r15_25 * T * 0.5, '25 m': rr.first25 * T,
-    '30 m': rr.first25 * T + rr.second25 * T * 0.2, '35 m': rr.first25 * T + rr.second25 * T * 0.4,
-    '40 m': rr.first25 * T + rr.second25 * T * 0.6, '45 m': rr.first25 * T + rr.second25 * T * 0.8, '50 m': T,
+    '30 m': rr.first25 * T + rr.r25_45 * T * 0.25, '35 m': rr.first25 * T + rr.r25_45 * T * 0.5,
+    '40 m': rr.first25 * T + rr.r25_45 * T * 0.75, '45 m': rr.first25 * T + rr.r25_45 * T, '50 m': T,
   };
   const GTcp = 'display:grid;grid-template-columns:1fr 3rem 3.4rem 3rem;gap:6px;align-items:center;';
   const cpHeader = `<div style="${GTcp}" class="px-3 pt-2 pb-1"><span class="label-cap text-muted">Checkpoint</span><span class="label-cap text-muted" style="text-align:right;">Pred</span><span class="label-cap text-muted" style="text-align:center;">Time</span><span class="label-cap text-muted" style="text-align:center;">SR</span></div>`;
@@ -5128,24 +5487,10 @@ function fiftyResultHtml() {
     return `<div style="${GT}" class="px-3 py-2 border-b border-slate-100 last:border-0">
       <div class="clickable" data-fifty-expand="${r.key}"><div class="text-sm font-semibold text-slate-800 leading-tight">${r.label} <span class="text-faint text-[11px]">${open ? '▾' : '▸'}</span></div>${r.sub ? `<div class="text-[11px] text-faint leading-tight">${r.sub}</div>` : ''}</div>
       <div class="text-right"><div class="mono text-sm font-semibold text-slate-700">${d1(r.pred)}</div>${range}</div>
-      <div class="text-center mono text-sm ${isPB ? 'text-emerald-700 font-bold' : 'text-slate-500'}">${pbTxt(r.key)}</div>
+      <div class="text-center mono text-sm ${isPB ? 'text-emerald-700 font-bold' : 'text-slate-500'}" data-pbcell="${r.key}">${pbTxt(r.key)}</div>
       <input data-best="${r.key}" inputmode="decimal" value="${best[r.key] != null ? best[r.key] : ''}" placeholder="today" class="w-full bg-slate-100 rounded-lg px-1.5 py-1.5 text-sm text-right outline-none focus:ring-2 focus:ring-cyan-300" />
     </div>${expandBlock(r.key, false)}`;
   };
-  // Underwater vs surface-swim over the same distance (the swimmer's own two times).
-  const uwActual = best.uwt > 0 ? best.uwt : null;
-  const swActual = best.sw15 > 0 ? best.sw15 : null;
-  let uwCompare = '';
-  if (uwActual != null && swActual != null) {
-    if (uwDist === swDist) {
-      const diff = swActual - uwActual; const faster = diff >= 0;
-      uwCompare = `<div class="rounded-2xl px-4 py-3 text-center text-sm font-semibold ${faster ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-700'}">Underwater is <span class="mono">${Math.abs(diff).toFixed(1)} s</span> ${faster ? 'faster than' : 'slower than'} swimming ${swDist} m${faster ? ' — a weapon' : ' — break out earlier / train UW'}</div>`;
-    } else {
-      uwCompare = `<div class="rounded-2xl px-4 py-3 text-center text-sm bg-slate-50 text-slate-600">Underwater ${uwDist} m <span class="mono font-semibold">${uwActual.toFixed(1)}</span> · Swim ${swDist} m <span class="mono font-semibold">${swActual.toFixed(1)}</span> <span class="text-faint">— different distances</span></div>`;
-    }
-  } else if (uwActual != null || swActual != null) {
-    uwCompare = `<div class="text-center text-[11px] text-muted">Enter both Underwater and Swim (Today column) to compare.</div>`;
-  }
   const header = `<div style="${GT}" class="px-3 pt-3 pb-1"><span class="label-cap text-muted">Split</span><span class="label-cap text-muted text-right">Pred</span><span class="label-cap text-muted text-center">Best</span><span class="label-cap text-muted text-center">Today</span></div>`;
   return `
     ${readyCard}
@@ -5155,9 +5500,9 @@ function fiftyResultHtml() {
       <div class="px-3 pt-2 pb-1 bg-slate-50/70 label-cap text-muted">Speed windows (elapsed)</div>
       ${rows.filter(r => r.sw).map(rowHtml).join('')}
     </div>
-    ${uwCompare}
+    <div data-uwc class="${fiftyUwHtml() ? '' : 'hidden'}">${fiftyUwHtml()}</div>
     <div class="text-center text-[11px] text-amber-700 leading-snug px-2">*Underwater is timed off a race turn (into the 2nd 50 of a 100), <b>not a fresh maximal effort</b> — so it can underestimate a fresh underwater kick, while the swim is at top speed.</div>
-    <div class="text-center text-[11px] text-muted">Stroke rate: 1st 25 <span class="mono font-semibold text-slate-700">${Math.round(rr.sr1)}</span>${srR ? ` <span class="text-faint">(${srR.sr1lo}–${srR.sr1hi})</span>` : ''} · 2nd 25 <span class="mono font-semibold text-slate-700">${Math.round(rr.sr2)}</span>${srR ? ` <span class="text-faint">(${srR.sr2lo}–${srR.sr2hi})</span>` : ''} cyc/min</div>
+    <div class="text-center text-[11px] text-muted">Stroke rate: 1st 25 <span class="mono font-semibold text-slate-700">${Math.round(rr.sr1)}</span>${srR ? ` <span class="text-faint">(${srR.sr1lo}–${srR.sr1hi})</span>` : ''} · 2nd 25 <span class="mono font-semibold text-slate-700">${Math.round(rr.sr2)}</span>${srR ? ` <span class="text-faint">(${srR.sr2lo}–${srR.sr2hi})</span>` : ''} cyc/min${FULL ? fiftyStrokesHtml(f) : ''}</div>
     <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
       <div class="px-3 pt-3 pb-1 flex items-baseline justify-between gap-2"><span class="label-cap text-muted">Pull / Kick 15 m</span><span class="text-[11px] text-faint">records only — no target yet</span></div>
       <div style="display:grid;grid-template-columns:1fr 4.2rem;gap:6px;align-items:center;" class="px-3 py-2 border-b border-slate-100">
@@ -5220,9 +5565,10 @@ function renderFifty() {
       <div class="bg-white border border-slate-200 rounded-2xl p-4">
         <div class="label-cap mb-2 text-muted">Save to a swimmer</div>
         <div class="flex gap-2">
-          <input data-toolname data-form="fifty" value="${(f.name || '').replace(/"/g, '&quot;')}" placeholder="Swimmer name" class="flex-1 bg-slate-100 rounded-xl px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-cyan-300" />
-          <button class="px-4 py-2.5 bg-cyan-600 text-white rounded-xl text-sm font-semibold hover:bg-cyan-700 active:scale-95 transition" data-action="save-fifty">${state.reviewId ? 'Update' : 'Save'}</button>
+          <input data-toolname data-form="fifty" value="${(f.name || '').replace(/"/g, '&quot;')}" placeholder="Swimmer name" class="flex-1 min-w-0 bg-slate-100 rounded-xl px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-cyan-300" />
+          <button class="px-4 py-2.5 bg-cyan-600 text-white rounded-xl text-sm font-semibold hover:bg-cyan-700 active:scale-95 transition" data-action="save-fifty">${state.reviewId || f.savedId ? 'Update' : 'Save'}</button>
         </div>
+        ${f.savedId ? `<button class="w-full min-h-[44px] mt-2 rounded-xl border border-cyan-300 bg-white text-sm font-semibold text-cyan-800" data-action="fifty-next">Saved. Start the next test</button>` : ''}
       </div>
     </div>
   `;
@@ -5313,7 +5659,7 @@ function renderAdjacent() {
       <div class="bg-white border border-slate-200 rounded-2xl p-4">
         <div class="label-cap mb-2 text-muted">Save to a swimmer</div>
         <div class="flex gap-2">
-          <input data-toolname data-form="adj" value="${(f.name || '').replace(/"/g, '&quot;')}" placeholder="Swimmer name" class="flex-1 bg-slate-100 rounded-xl px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-cyan-300" />
+          <input data-toolname data-form="adj" value="${(f.name || '').replace(/"/g, '&quot;')}" placeholder="Swimmer name" class="flex-1 min-w-0 bg-slate-100 rounded-xl px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-cyan-300" />
           <button class="px-4 py-2.5 bg-cyan-600 text-white rounded-xl text-sm font-semibold hover:bg-cyan-700 active:scale-95 transition" data-action="save-adj">${state.reviewId ? 'Update' : 'Save'}</button>
         </div>
       </div>
@@ -6153,6 +6499,7 @@ function twinsKeep(a, b) { try { localStorage.setItem('sc_twins_kept', JSON.stri
 // Everything moves to the entry with more in it, which keeps its name, sex and team.
 function mergeSwimmers(a, b) {
   const [from, to] = entriesOf(a).length > entriesOf(b).length ? [b, a] : [a, b];
+  try { if (localStorage.getItem(ME_KEY) === from) localStorage.setItem(ME_KEY, to); } catch (e) {}
   const nm = swimmerName(to), sx = swimmerSex(to), tm = swimmerTeam(to) || swimmerTeam(from), by = swimmerBirthYear(to) || swimmerBirthYear(from);
   state.saved.forEach((x) => { if (x.sid === from || x.sid === to) { x.sid = to; x.name = nm; x.sex = sx; if (tm) x.team = tm; if (by) x.by = by; } });
   const one = {};                                   // still one target per event
@@ -6314,6 +6661,227 @@ function timeBoxes(key, seconds, distance, mode) {
 // ----- Screen: Other tools -----
 // Everything that isn't Record Races or Training Pace. The converter and adjacent events used
 // to be private-only; they are in both builds now. The last two stay private.
+// ===== Race breakdown (all-tools build, v93) ==================================================
+// How finalists spend each 50 of a long-course 50, 100 or 200: outputs/build_lcm_parts.py.
+const lcmParts = {50:{Back:{F:{n:8,laps:[{s:[0.2503,0.4617,0.8975],w:[0.0035,0.0034,0.0017],sr:[55.9,53.4,58.6],sc:[38,38,41],bo:[14.4,14.1,14.8],dps:[1.81,1.74,1.91]}],sd:{start:0.00349,swim:0.00421,fin:0.00171}},M:{n:8,laps:[{s:[0.2467,0.4574,0.896],w:[0.0057,0.0061,0.0016],sr:[58.5,54.5,61.3],sc:[36,34,38],bo:[14.3,14.0,14.8],dps:[1.95,1.88,2.07]}],sd:{start:0.00571,swim:0.00512,fin:0.0016}}},Breast:{F:{n:8,laps:[{s:[0.2438,0.4558,0.8965],w:[0.0059,0.0051,0.0023],sr:[64.0,63.0,66.2],sc:[26,25,27],bo:[11.7,11.4,12.1],dps:[1.44,1.42,1.46]}],sd:{start:0.00587,swim:0.00541,fin:0.00233}},M:{n:8,laps:[{s:[0.2317,0.4486,0.8952],w:[0.0076,0.0066,0.0033],sr:[66.2,64.7,68.9],sc:[24,23,25],bo:[13.7,12.4,14.1],dps:[1.54,1.46,1.58]}],sd:{start:0.00755,swim:0.00675,fin:0.0033}}},Fly:{F:{n:8,laps:[{s:[0.2413,0.4536,0.8928],w:[0.0079,0.0068,0.0026],sr:[65.1,63.0,65.3],sc:[21,21,22],bo:[14.3,13.6,15.0],dps:[1.7,1.65,1.73]}],sd:{start:0.00795,swim:0.00765,fin:0.00264}},M:{n:8,laps:[{s:[0.2348,0.4497,0.8937],w:[0.0065,0.0058,0.0022],sr:[63.7,62.2,67.0],sc:[19,19,20],bo:[14.7,14.0,15.0],dps:[1.88,1.8,1.9]}],sd:{start:0.00653,swim:0.00761,fin:0.00222}}},Free:{F:{n:16,laps:[{s:[0.2545,0.4618,0.8982],w:[0.0053,0.0051,0.0024],sr:[60.0,56.8,61.1],sc:[39,37,39],bo:[12.3,11.1,13.6],dps:[1.95,1.92,2.04]}],sd:{start:0.00533,swim:0.00407,fin:0.00239}},M:{n:16,laps:[{s:[0.241,0.4507,0.8944],w:[0.0067,0.006,0.0027],sr:[61.4,60.3,63.3],sc:[36,35,36],bo:[13.0,11.9,13.9],dps:[2.08,2.03,2.14]}],sd:{start:0.0067,swim:0.00523,fin:0.00273}}}},100:{Back:{F:{n:16,laps:[{s:[0.2438,0.4529,0.883],w:[0.0053,0.0053,0.0025],sr:[50.0,48.1,52.6],sc:[35,34,36],bo:[14.6,14.1,14.9],dps:[2.0,1.92,2.06]},{s:[0.2594,0.4665,0.8975],w:[0.0066,0.0071,0.0023],sr:[48.0,46.3,49.9],sc:[39,37,40],bo:[12.5,11.7,13.7],dps:[1.95,1.85,2.01]}],sd:{start:0.00257,swim:0.00435,fin:0.00129,turn:[0.00327],turns:0.00327}},M:{n:16,laps:[{s:[0.2384,0.447,0.8842],w:[0.0055,0.0063,0.0046],sr:[49.9,47.2,51.1],sc:[31,30,32],bo:[14.7,14.4,15.1],dps:[2.21,2.18,2.31]},{s:[0.257,0.4656,0.899],w:[0.0076,0.0075,0.0029],sr:[48.8,46.7,49.9],sc:[34,33,35],bo:[13.5,13.1,13.6],dps:[2.15,2.08,2.19]}],sd:{start:0.00313,swim:0.00517,fin:0.00157,turn:[0.00445],turns:0.00445}}},Breast:{F:{n:16,laps:[{s:[0.24,0.4536,0.897],w:[0.0058,0.0055,0.003],sr:[48.6,47.0,51.4],sc:[20,20,21],bo:[12.5,12.1,13.2],dps:[1.85,1.79,1.88]},{s:[0.2831,0.4838,0.9008],w:[0.0044,0.0058,0.0032],sr:[50.9,47.9,53.0],sc:[26,24,27],bo:[9.4,9.2,9.7],dps:[1.65,1.56,1.74]}],sd:{start:0.00277,swim:0.00371,fin:0.0019,turn:[0.00217],turns:0.00217}},M:{n:16,laps:[{s:[0.2309,0.4485,0.8956],w:[0.0071,0.0059,0.0035],sr:[51.8,48.5,55.1],sc:[18,18,19],bo:[14.4,13.7,15.1],dps:[1.92,1.82,2.07]},{s:[0.2815,0.4841,0.9014],w:[0.004,0.005,0.0022],sr:[54.1,51.2,56.6],sc:[23,22,24],bo:[10.8,10.6,11.4],dps:[1.72,1.63,1.77]}],sd:{start:0.00358,swim:0.00467,fin:0.00136,turn:[0.00288],turns:0.00288}}},Fly:{F:{n:16,laps:[{s:[0.237,0.4505,0.8954],w:[0.0052,0.0052,0.0038],sr:[56.7,56.0,58.6],sc:[20,19,20],bo:[15.0,14.7,15.3],dps:[1.83,1.79,1.87]},{s:[0.2807,0.4797,0.8986],w:[0.0074,0.0079,0.0032],sr:[57.0,54.5,57.8],sc:[23,22,24],bo:[12.1,10.3,13.4],dps:[1.71,1.65,1.75]}],sd:{start:0.00294,swim:0.00457,fin:0.00188,turn:[0.00421],turns:0.00421}},M:{n:16,laps:[{s:[0.2304,0.4469,0.8942],w:[0.0049,0.0042,0.0037],sr:[56.4,54.8,58.4],sc:[18,17,18],bo:[15.2,14.5,15.5],dps:[2.05,1.98,2.12]},{s:[0.2761,0.4777,0.8987],w:[0.0053,0.0057,0.0039],sr:[56.8,54.0,58.0],sc:[20,19,20],bo:[13.7,13.1,14.0],dps:[1.92,1.86,1.98]}],sd:{start:0.00272,swim:0.00401,fin:0.00238,turn:[0.00362],turns:0.00362}}},Free:{F:{n:16,laps:[{s:[0.2462,0.4541,0.8838],w:[0.0054,0.0057,0.0023],sr:[51.2,50.4,52.7],sc:[32,32,34],bo:[13.1,12.3,14.3],dps:[2.17,2.12,2.23]},{s:[0.2719,0.4757,0.9018],w:[0.0063,0.0059,0.0028],sr:[50.8,49.1,51.5],sc:[40,38,41],bo:[9.5,8.1,10.8],dps:[2.08,2.05,2.13]}],sd:{start:0.00277,swim:0.00529,fin:0.00167,turn:[0.00327],turns:0.00327}},M:{n:16,laps:[{s:[0.2424,0.4512,0.884],w:[0.0054,0.0052,0.0022],sr:[52.1,49.0,53.9],sc:[30,28,31],bo:[13.0,12.1,13.7],dps:[2.38,2.3,2.53]},{s:[0.2693,0.4734,0.9006],w:[0.0053,0.0048,0.0014],sr:[50.9,49.3,52.8],sc:[36,35,37],bo:[8.8,8.2,10.2],dps:[2.29,2.18,2.38]}],sd:{start:0.00282,swim:0.00434,fin:0.00101,turn:[0.0025],turns:0.0025}}}},200:{Back:{F:{n:16,laps:[{s:[0.2437,0.4508,0.8834],w:[0.0071,0.0049,0.0049],sr:[45.5,42.1,48.3],sc:[33,33,34],bo:[14.3,13.3,14.7],dps:[2.12,1.98,2.2]},{s:[0.2614,0.4669,0.8877],w:[0.0061,0.0056,0.0026],sr:[40.7,39.4,44.2],sc:[36,34,37],bo:[11.0,9.8,11.7],dps:[2.21,2.08,2.27]},{s:[0.2607,0.4652,0.8865],w:[0.006,0.005,0.0025],sr:[41.6,39.5,43.7],sc:[37,34,40],bo:[10.2,9.7,11.3],dps:[2.15,2.0,2.17]},{s:[0.2629,0.4708,0.8994],w:[0.0065,0.0047,0.0027],sr:[42.5,40.3,43.8],sc:[39,38,42],bo:[9.9,9.2,11.4],dps:[2.06,1.95,2.12]}],sd:{start:0.00191,swim:0.00474,fin:0.00084,turn:[0.002,0.00176,0.00177],turns:0.00431}},M:{n:16,laps:[{s:[0.238,0.4473,0.8843],w:[0.0074,0.0063,0.0052],sr:[43.8,42.0,45.1],sc:[29,28,30],bo:[14.3,14.0,15.2],dps:[2.37,2.26,2.49]},{s:[0.255,0.464,0.8878],w:[0.0076,0.0062,0.0035],sr:[40.1,38.8,41.9],sc:[31,29,32],bo:[12.5,11.4,13.4],dps:[2.41,2.33,2.54]},{s:[0.2582,0.4661,0.8881],w:[0.0088,0.0071,0.003],sr:[41.2,40.2,42.4],sc:[33,31,34],bo:[11.6,9.7,13.0],dps:[2.34,2.27,2.44]},{s:[0.2603,0.4691,0.9002],w:[0.0086,0.0092,0.0032],sr:[45.5,43.6,46.4],sc:[36,36,37],bo:[11.0,9.3,12.8],dps:[2.15,2.08,2.19]}],sd:{start:0.00181,swim:0.00752,fin:0.0009,turn:[0.00278,0.00284,0.00188],turns:0.00664}}},Breast:{F:{n:16,laps:[{s:[0.2357,0.4501,0.8955],w:[0.0065,0.0059,0.0019],sr:[36.8,33.4,38.3],sc:[16,15,17],bo:[12.7,12.2,13.9],dps:[2.37,2.24,2.54]},{s:[0.2822,0.4871,0.9043],w:[0.0061,0.0066,0.0027],sr:[32.9,32.0,35.1],sc:[17,16,18],bo:[9.5,8.8,10.0],dps:[2.46,2.3,2.53]},{s:[0.2847,0.4889,0.9034],w:[0.0051,0.007,0.0028],sr:[34.6,34.0,36.9],sc:[18,17,19],bo:[9.1,8.6,9.6],dps:[2.31,2.14,2.36]},{s:[0.2824,0.4869,0.9028],w:[0.0066,0.0072,0.0033],sr:[39.0,37.5,41.9],sc:[22,20,22],bo:[8.9,8.3,9.4],dps:[2.0,1.85,2.11]}],sd:{start:0.00157,swim:0.00526,fin:0.00101,turn:[0.00167,0.00151,0.00188],turns:0.00418}},M:{n:15,laps:[{s:[0.2239,0.4467,0.8968],w:[0.0131,0.0079,0.0046],sr:[35.8,34.5,43.7],sc:[14,13,16],bo:[14.9,14.1,16.3],dps:[2.49,2.15,2.69]},{s:[0.2823,0.488,0.9054],w:[0.0063,0.0062,0.0022],sr:[36.1,32.7,37.6],sc:[16,15,18],bo:[10.8,10.2,11.8],dps:[2.45,2.35,2.71]},{s:[0.2842,0.4884,0.9044],w:[0.0055,0.0054,0.004],sr:[38.1,33.3,40.8],sc:[17,16,20],bo:[10.1,9.6,11.5],dps:[2.3,2.13,2.59]},{s:[0.2839,0.4887,0.9056],w:[0.0073,0.008,0.003],sr:[44.0,41.6,53.3],sc:[21,20,25],bo:[9.8,9.3,10.4],dps:[1.96,1.63,2.07]}],sd:{start:0.00322,swim:0.00617,fin:0.00105,turn:[0.00205,0.00159,0.00198],turns:0.00454}}},Fly:{F:{n:16,laps:[{s:[0.2423,0.4553,0.8937],w:[0.0062,0.0062,0.0028],sr:[53.7,50.7,54.5],sc:[20,19,20],bo:[13.8,12.5,14.6],dps:[1.87,1.8,1.94]},{s:[0.2903,0.4926,0.9014],w:[0.0067,0.0065,0.0028],sr:[50.6,49.6,52.1],sc:[23,22,23],bo:[9.3,9.0,10.1],dps:[1.83,1.79,1.86]},{s:[0.2892,0.4898,0.8994],w:[0.0064,0.0081,0.0075],sr:[51.2,50.3,51.8],sc:[24,23,24],bo:[8.7,8.2,9.4],dps:[1.79,1.75,1.81]},{s:[0.2823,0.4845,0.9003],w:[0.0079,0.0076,0.0036],sr:[52.4,51.5,53.1],sc:[25,25,26],bo:[8.1,7.6,9.2],dps:[1.67,1.62,1.73]}],sd:{start:0.00185,swim:0.00499,fin:0.00115,turn:[0.00181,0.00122,0.00191],turns:0.0034}},M:{n:16,laps:[{s:[0.2306,0.4457,0.8934],w:[0.0066,0.0058,0.005],sr:[52.5,50.2,54.2],sc:[18,17,18],bo:[15.2,14.3,15.5],dps:[2.08,1.98,2.15]},{s:[0.2859,0.4888,0.9023],w:[0.0072,0.0057,0.004],sr:[49.6,48.7,51.1],sc:[18,18,20],bo:[12.7,11.4,13.6],dps:[2.06,1.98,2.1]},{s:[0.2866,0.4885,0.9034],w:[0.0066,0.0054,0.0029],sr:[50.3,48.4,51.1],sc:[19,19,20],bo:[11.7,10.4,12.6],dps:[1.98,1.93,2.04]},{s:[0.283,0.484,0.9005],w:[0.008,0.0096,0.0051],sr:[52.1,50.0,53.5],sc:[21,20,21],bo:[11.3,10.5,13.1],dps:[1.9,1.85,1.93]}],sd:{start:0.00173,swim:0.00553,fin:0.00163,turn:[0.00219,0.00172,0.00177],turns:0.00482}}},Free:{F:{n:16,laps:[{s:[0.2455,0.4529,0.8843],w:[0.0057,0.0045,0.0025],sr:[46.3,43.7,47.2],sc:[32,30,34],bo:[12.2,11.0,13.3],dps:[2.27,2.22,2.37]},{s:[0.2711,0.4744,0.8887],w:[0.0046,0.0041,0.0024],sr:[43.8,41.9,44.5],sc:[36,34,38],bo:[8.1,6.4,8.8],dps:[2.29,2.27,2.41]},{s:[0.2719,0.4764,0.8895],w:[0.0038,0.0045,0.0034],sr:[44.6,41.6,45.8],sc:[38,35,39],bo:[7.4,6.1,9.0],dps:[2.23,2.2,2.36]},{s:[0.276,0.4819,0.9033],w:[0.0043,0.0052,0.0015],sr:[45.7,45.1,46.8],sc:[40,38,41],bo:[7.1,5.9,8.8],dps:[2.17,2.12,2.21]}],sd:{start:0.00149,swim:0.00462,fin:0.00037,turn:[0.00134,0.00095,0.00206],turns:0.00381}},M:{n:16,laps:[{s:[0.2389,0.4498,0.8854],w:[0.0054,0.0046,0.004],sr:[42.9,40.9,47.0],sc:[26,26,28],bo:[12.8,12.2,14.1],dps:[2.64,2.46,2.79]},{s:[0.2702,0.4745,0.8908],w:[0.0036,0.0044,0.0031],sr:[41.1,39.1,42.8],sc:[30,29,33],bo:[8.4,8.0,9.6],dps:[2.68,2.54,2.78]},{s:[0.2696,0.4739,0.8896],w:[0.0031,0.0038,0.003],sr:[42.0,40.8,43.1],sc:[32,30,34],bo:[8.1,7.9,8.8],dps:[2.58,2.48,2.67]},{s:[0.2702,0.4773,0.9042],w:[0.0044,0.0056,0.0019],sr:[44.6,43.8,45.7],sc:[36,34,37],bo:[8.0,7.5,8.3],dps:[2.37,2.3,2.44]}],sd:{start:0.00138,swim:0.00287,fin:0.00073,turn:[0.00108,0.0011,0.00126],turns:0.00227}}},IM:{F:{n:14,laps:[{s:[0.2377,0.4504,0.8909],w:[0.005,0.0067,0.0045],sr:[54.5,51.1,56.7],sc:[20,18,21],bo:[13.8,13.4,14.8],dps:[1.87,1.75,1.93]},{s:[0.2774,0.48,0.8995],w:[0.0076,0.0075,0.0066],sr:[40.5,38.9,42.7],sc:[36,35,38],bo:[10.4,9.6,11.0],dps:[2.16,2.11,2.24]},{s:[0.277,0.4834,0.9013],w:[0.0067,0.0066,0.0025],sr:[35.9,34.8,40.2],sc:[20,19,22],bo:[8.7,8.3,9.3],dps:[2.16,1.9,2.2]},{s:[0.2936,0.494,0.9061],w:[0.0059,0.006,0.0032],sr:[44.2,42.6,45.9],sc:[40,38,40],bo:[7.2,6.0,7.7],dps:[2.16,2.08,2.25]}],sd:{start:0.00113,swim:0.0034,fin:0.00096,turn:[0.00186,0.002,0.0022],turns:0.00315}},M:{n:16,laps:[{s:[0.2305,0.448,0.8931],w:[0.0062,0.0054,0.0041],sr:[52.4,51.0,55.6],sc:[18,17,18],bo:[14.7,14.2,14.9],dps:[2.07,1.96,2.13]},{s:[0.2726,0.4786,0.9034],w:[0.0065,0.0058,0.003],sr:[43.9,41.6,45.9],sc:[33,32,33],bo:[13.3,12.3,14.2],dps:[2.24,2.12,2.33]},{s:[0.2761,0.4827,0.9015],w:[0.0049,0.0065,0.0038],sr:[38.0,37.1,40.8],sc:[17,17,18],bo:[10.8,10.5,12.2],dps:[2.25,2.07,2.33]},{s:[0.293,0.4942,0.9075],w:[0.0059,0.0071,0.0028],sr:[45.0,43.5,47.6],sc:[36,35,38],bo:[8.3,7.1,9.0],dps:[2.32,2.23,2.38]}],sd:{start:0.00146,swim:0.0037,fin:0.00096,turn:[0.00198,0.00157,0.00161],turns:0.00339}}}}};
+const bdMarks = (d) => Array.from({ length: d / 50 }, (_, i) => [15, 25, 45, 50].map((m) => i * 50 + m)).flat();
+function lcmShares(stroke, sex, distance) {      // share of each 50 swum by its 25 m mark
+  const t = lcmParts[distance] && lcmParts[distance][stroke] && lcmParts[distance][stroke][sex === 'M' ? 'M' : 'F'];
+  return t ? t.laps.map((l) => l.s[1]) : null;
+}
+// Finalists' clock at every mark for a given final time. The 50s are the app's own pacing table, so this
+// page can never disagree with Set target time; only the inside of each 50 comes from the new data.
+function bdModel(stroke, sex, distance, T) {
+  const t = lcmParts[distance] && lcmParts[distance][stroke] && lcmParts[distance][stroke][sex === 'M' ? 'M' : 'F'];
+  if (!t || !(T > 0)) return null;
+  let sp = [T];
+  if (distance > 50) { const p = predict(stroke, sex, 'LCM', distance, T); if (!p || p.splits.length !== distance / 50) return null; sp = p.splits; }
+  const clock = {}; let c = 0;
+  sp.forEach((x, i) => { [15, 25, 45].forEach((m, j) => { clock[i * 50 + m] = c + x * t.laps[i].s[j]; }); c += x; clock[i * 50 + 50] = c; });
+  return { clock, laps: t.laps, sd: t.sd, n: t.n, T };
+}
+function bdParse(v) {       // 28.4, 28,4 or 1:02.35
+  const m = /^\s*(?:(\d{1,2})\s*:\s*)?(\d{1,3}(?:[.,]\d{1,2})?)\s*$/.exec(String(v == null ? '' : v)); if (!m) return 0;
+  return (m[1] ? +m[1] * 60 : 0) + parseFloat(m[2].replace(',', '.'));
+}
+function bdBlank(o) { return Object.assign({ stroke: 'Free', sex: 'M', distance: 100, seconds: 0, name: '', sid: null, marks: {}, laps: {}, goal: '', date: '', raceId: null, savedId: null }, o || {}); }
+// The clock times that make sense: going up, and inside the race. The final time is always known.
+function bdClock(f) {
+  const ok = {}, bad = []; let last = 0;
+  bdMarks(f.distance).forEach((m) => {
+    if (m === f.distance) { ok[m] = f.seconds; return; }
+    const raw = String(f.marks[m] == null ? '' : f.marks[m]).trim(); if (!raw) return;
+    const v = bdParse(raw); if (v > last && v < f.seconds) { ok[m] = v; last = v; } else bad.push(m);
+  });
+  return { ok, bad };
+}
+// The race as start, turns, swimming and finish. A turn is the 5 m into the wall and the 15 m out of it.
+function bdParts(clock, d) {
+  const g = (a, b) => (clock[b] > 0 && (a === 0 || clock[a] > 0) ? clock[b] - (a ? clock[a] : 0) : null), n = d / 50, out = [];
+  out.push({ k: 'start', label: 'Start', sub: 'gun to 15 m', v: g(0, 15) });
+  for (let i = 1; i < n; i++) out.push({ k: 'turn', i: i - 1, label: n > 2 ? `Turn ${i}` : 'Turn', sub: `${i * 50 - 5} to ${i * 50 + 15} m`, v: g(i * 50 - 5, i * 50 + 15) });
+  const sw = Array.from({ length: n }, (_, i) => g(i * 50 + 15, i * 50 + 45));
+  out.push({ k: 'swim', label: 'Swimming', sub: `15 to 45 m of ${n > 1 ? 'each 50' : 'the race'}`, v: sw.every((x) => x != null) ? sw.reduce((a, b) => a + b, 0) : null });
+  out.push({ k: 'fin', label: 'Finish', sub: 'last 5 m', v: g(d - 5, d) });
+  return out;
+}
+const bdSd = (M, p) => (p.k === 'turn' ? M.sd.turn[p.i] : M.sd[p.k]) * M.T;
+const bdSign = (x) => (x > -0.005 ? '+' : '\u2212') + Math.abs(x).toFixed(2);
+// Everything on the page that depends on what is typed. Boxes are never redrawn, so typing is never lost.
+function bdPaint() {
+  const box = document.querySelector('[data-bd]'); if (!box) return;
+  const f = state.bdForm, M = bdModel(f.stroke, f.sex, f.distance, f.seconds);
+  const q = (k) => box.querySelector(`[data-bd-out="${k}"]`), put = (k, h) => { const e = q(k); if (e) e.innerHTML = h; };
+  box.classList.toggle('hidden', !M); const em = document.querySelector('[data-bd-empty]'); if (em) em.classList.toggle('hidden', !!M);
+  if (!M) return;
+  put('final', formatTime(f.seconds)); const gi = box.querySelector('[data-bd-goal]'); if (gi) gi.placeholder = formatTime(Math.floor(f.seconds * 98.5) / 100);
+  bdDraftSave();
+  const C = bdClock(f), typed = bdMarks(f.distance).filter((m) => C.ok[m] && m !== f.distance);
+  let prev = 0;
+  bdMarks(f.distance).forEach((m) => {
+    put('m' + m, formatTime(M.clock[m]));
+    const inp = box.querySelector(`[data-bd-mark="${m}"]`); if (inp) inp.classList.toggle('ring-2', C.bad.indexOf(m) >= 0);
+    let h = '';
+    if (C.bad.indexOf(m) >= 0) h = '<span class="text-rose-700">check</span>';
+    else if (C.ok[m] && typed.length) {
+      const d = (C.ok[m] - (prev ? C.ok[prev] : 0)) - (M.clock[m] - (prev ? M.clock[prev] : 0));
+      h = `<span class="${Math.abs(d) < 0.05 ? 'text-slate-500' : d > 0 ? 'text-rose-700' : 'text-emerald-700'}">${bdSign(d)}</span>`; prev = m;
+    }
+    put('d' + m, h);
+  });
+  // start, turns, swimming, finish
+  const ref = bdParts(M.clock, f.distance), you = bdParts(C.ok, f.distance), rows = ref.map((r, i) => ({ r, y: you[i].v, d: you[i].v == null ? null : you[i].v - r.v, sd: bdSd(M, r) }));
+  ref.forEach((r, i) => {
+    const x = rows[i], lab = x.d == null ? '' : x.d > x.sd ? ['slow', 'bg-rose-100 text-rose-800'] : x.d < -x.sd ? ['strong', 'bg-emerald-100 text-emerald-800'] : ['usual', 'bg-slate-100 text-slate-600'];
+    put('pr' + i, r.v.toFixed(2)); put('py' + i, x.y == null ? '\u2014' : x.y.toFixed(2)); put('pd' + i, x.d == null ? '' : bdSign(x.d));
+    put('pl' + i, lab ? `<span class="inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold ${lab[1]}">${lab[0]}</span>` : '');
+  });
+  const have = rows.filter((x) => x.d != null), out = have.filter((x) => Math.abs(x.d) > x.sd).sort((a, b) => b.d - a.d);
+  const nm = (x) => x.r.label.toLowerCase() + (x.r.k === 'turn' && f.distance > 100 ? ` (${x.r.i * 50 + 50} m)` : '');
+  const missing = bdMarks(f.distance).filter((m) => !C.ok[m]).length;
+  put('head', !typed.length ? 'Type clock times from a video to see where the time goes. Any of them helps; 15 m and 45 m of each 50 give the full picture.'
+    : !have.length ? 'Add the 15 m or 45 m marks to read the start, the turns and the finish.'
+    : !out.length ? `Paced and skilled like a finalist at this time${missing ? ', in the parts you filled in' : ''}.`
+    : [out[0].d > 0 ? `Most time lost: <b>${nm(out[0])}, ${bdSign(out[0].d)} s</b>.` : '', out[out.length - 1].d < 0 ? `Strongest: <b>${nm(out[out.length - 1])}, ${bdSign(out[out.length - 1].d)} s</b>.` : ''].filter(Boolean).join(' '));
+  // the next goal
+  const G = bdParse(f.goal), N = G > 0 && G < f.seconds ? bdModel(f.stroke, f.sex, f.distance, G) : null;
+  const gb = box.querySelector('[data-bd-goalbox]');
+  if (gb) gb.innerHTML = !f.goal ? '' : !N ? `<div class="text-[12px] text-rose-700">Type a goal faster than ${formatTime(f.seconds)}.</div>` : (() => {
+    const need = bdParts(N.clock, f.distance), tot = f.seconds - G, all = rows.every((x) => x.y != null);
+    const line = need.map((p, i) => { const now = rows[i].y != null ? rows[i].y : ref[i].v; return { p, now, d: now - p.v, est: rows[i].y == null }; });
+    const mx = Math.max(...line.map((x) => Math.abs(x.d)), 0.01);
+    return `<div class="text-[13px] text-slate-700 mb-2">${formatTime(f.seconds)} to ${formatTime(G)}: where the ${tot.toFixed(2)} s can come from</div>${line.map((x) => `<div class="grid items-center gap-2 py-1" style="grid-template-columns:5.2rem 1fr 7.4rem">
+        <span class="text-[13px] text-slate-800">${x.p.label}</span><span class="h-2.5 rounded-full bg-slate-100 overflow-hidden"><span class="block h-full rounded-full ${x.d >= 0 ? 'bg-cyan-600' : 'bg-emerald-500'}" style="width:${Math.max(2, Math.abs(x.d) / mx * 100).toFixed(0)}%"></span></span>
+        <span class="mono text-[12px] text-right text-slate-700">${x.now.toFixed(2)}${x.est ? '*' : ''} \u2192 ${x.p.v.toFixed(2)}</span></div>`).join('')}
+      <div class="text-[11px] text-muted mt-1.5 leading-snug">${all ? 'From this race to how finalists swim the goal time.' : '* not measured: a finalist at today\u2019s time is used instead.'}${line.some((x) => x.d < -0.02) ? ' Green: already faster than the goal needs.' : ''}</div>`;
+  })();
+  // strokes: metres per cycle from the clean swimming speed and the rate
+  M.laps.forEach((l, i) => {
+    const o = f.laps[i] || {}, a = C.ok[i * 50 + 15], b = C.ok[i * 50 + 45], sr = bdParse(o.sr), e = q('dps' + i); if (!e) return;
+    e.innerHTML = a && b && sr ? `<b>${(30 / (b - a) * 60 / sr).toFixed(2)}</b>` : '\u2014';
+  });
+}
+function bdRaces(sid) {        // best and latest long-course race of each event this page covers
+  const by = {};
+  state.saved.forEach((r) => {
+    if (r.kind !== 'race' || r.sid !== sid || r.pool !== 'LCM' || !lcmParts[r.distance] || !lcmParts[r.distance][r.stroke]) return;
+    const t = raceTotal(r); if (!(t > 0)) return;
+    const k = r.distance + r.stroke, o = (by[k] = by[k] || { best: null, last: null });
+    if (!o.best || t < o.best.t) o.best = { r, t }; if (!o.last || (r.date || '') > (o.last.r.date || '')) o.last = { r, t };
+  });
+  const ord = { Free: 0, Back: 1, Breast: 2, Fly: 3, IM: 4 }, out = [];
+  Object.values(by).forEach((o) => { out.push(Object.assign({ tag: 'best' }, o.best)); if (o.last.r.id !== o.best.r.id) out.push(Object.assign({ tag: 'latest' }, o.last)); });
+  return out.sort((a, b) => ord[a.r.stroke] - ord[b.r.stroke] || a.r.distance - b.r.distance || (a.tag > b.tag ? 1 : -1));
+}
+// Typing marks means going back and forth to a video, and a phone may drop the page meanwhile.
+function bdSig(f) { return JSON.stringify([f.stroke, f.sex, f.distance, f.seconds, f.marks, f.laps, f.goal]); }
+function bdDraftSave() {
+  const f = state.bdForm;
+  try { if ((Object.keys(f.marks).some((m) => m % 50) || Object.keys(f.laps).length) && f.savedSig !== bdSig(f)) localStorage.setItem('sc_bd_draft', JSON.stringify({ at: Date.now(), form: f })); else localStorage.removeItem('sc_bd_draft'); } catch (e) {}
+}
+function bdDraft(raceId) {
+  let d = null; try { d = JSON.parse(localStorage.getItem('sc_bd_draft') || 'null'); } catch (e) {}
+  if (!d || !d.form || Date.now() - d.at > 864e5 || (raceId && d.form.raceId !== raceId)) return false;
+  state.bdForm = bdBlank(d.form); showToast('Your unsaved breakdown is back'); return true;
+}
+function bdFromRace(r) {
+  if (bdDraft(r.id)) { navigate('breakdown'); return; }
+  const old = state.saved.find((x) => x.kind === 'parts' && x.raceId === r.id); if (old) { bdOpen(old); return; }
+  const marks = {}; let c = 0, ok = r.distance > 50;
+  if (ok) for (let i = 0; i < r.distance / 50 - 1; i++) { const v = r.times && r.times['r' + i]; if (!(v > 0)) { ok = false; break; } c += v; marks[(i + 1) * 50] = formatTime(c); }
+  const cmp = buildRaceComparison(r); if (cmp && cmp.predicted) Object.keys(marks).forEach((k) => delete marks[k]);   // the app filled those in
+  const tg = targetFor(r.sid, r.stroke, 'LCM', r.distance), T = raceTotal(r);
+  state.bdForm = bdBlank({ stroke: r.stroke, sex: r.sex === 'M' ? 'M' : 'F', distance: r.distance, seconds: T, name: r.name, sid: r.sid, marks, date: r.date || '', raceId: r.id, goal: tg && tg.targetSeconds < T ? formatTime(tg.targetSeconds) : '' });
+  navigate('breakdown');
+}
+function bdOpen(e) { state.bdForm = bdBlank({ stroke: e.stroke, sex: e.sex, distance: e.distance, seconds: e.seconds, name: e.name, sid: e.sid, marks: { ...(e.marks || {}) }, laps: JSON.parse(JSON.stringify(e.laps || {})), goal: e.goal || '', date: e.date || '', raceId: e.raceId || null, savedId: e.id }); state.bdForm.savedSig = bdSig(state.bdForm); navigate('breakdown'); }
+function bdSave() {
+  const f = state.bdForm, nm = (f.name || '').trim(), C = bdClock(f);
+  if (!nm) { showToast('Add a swimmer name to save'); return; }
+  if (!(f.seconds > 0)) { showToast('Enter the final time first'); return; }
+  if (C.bad.length) { showToast(`Check the ${C.bad[0]} m clock time first`); return; }
+  const i = f.savedId ? state.saved.findIndex((x) => x.id === f.savedId) : -1;
+  const e = { id: i >= 0 ? f.savedId : 'bd' + Date.now().toString(36), sid: resolveSid(f), kind: 'parts', name: nm, stroke: f.stroke, sex: f.sex, pool: 'LCM', distance: f.distance, seconds: f.seconds,
+    marks: { ...f.marks }, laps: JSON.parse(JSON.stringify(f.laps)), goal: f.goal || '', date: f.date || new Date().toISOString().slice(0, 10) };
+  if (f.raceId) e.raceId = f.raceId;
+  if (i >= 0) state.saved[i] = e; else state.saved.push(e);
+  persistSaved(); f.savedId = e.id; f.sid = e.sid; f.savedSig = bdSig(f); render(); showToast(`${i >= 0 ? 'Updated' : 'Saved'} ${nm} \u00b7 ${f.distance} ${f.stroke} breakdown`);
+}
+function bdBind(host) {
+  const f = state.bdForm;
+  host.querySelectorAll('[data-bd-mark]').forEach((el) => el.addEventListener('input', () => { const k = el.getAttribute('data-bd-mark'); if (el.value.trim()) f.marks[k] = el.value; else delete f.marks[k]; bdPaint(); }));
+  host.querySelectorAll('[data-bd-lap]').forEach((el) => el.addEventListener('input', () => { const [i, k] = el.getAttribute('data-bd-lap').split(':'); const o = (f.laps[i] = f.laps[i] || {}); if (el.value.trim()) o[k] = el.value; else delete o[k]; bdPaint(); }));
+  const g = host.querySelector('[data-bd-goal]'); if (g) g.addEventListener('input', () => { f.goal = g.value; bdPaint(); });
+  const r = host.querySelector('[data-bd-race]'); if (r) r.addEventListener('change', () => { const x = state.saved.find((y) => y.id === r.value); if (x) bdFromRace(x); render(); });
+  const d = host.querySelector('[data-bd-date]'); if (d) d.addEventListener('input', () => { f.date = d.value; });
+  bdPaint();
+}
+function bdSet(k, v) {
+  const f = state.bdForm; if (String(f[k]) === String(v)) return;
+  f[k] = v; if (f.stroke === 'IM' && f.distance !== 200) { if (k === 'stroke') f.distance = 200; else f.stroke = 'Free'; }
+  if (k === 'distance' || k === 'stroke') { f.raceId = null; f.savedId = null; if (k === 'distance') { f.marks = {}; f.laps = {}; f.seconds = 0; f.goal = ''; } }
+  render();
+}
+function renderBreakdown() {
+  const f = state.bdForm || (state.bdForm = bdBlank()), a = (x) => esc(String(x == null ? '' : x)).replace(/"/g, '&quot;');
+  const secs = f.seconds || 0, races = f.sid ? bdRaces(f.sid) : [], t = lcmParts[f.distance][f.stroke] && lcmParts[f.distance][f.stroke][f.sex], laps = t ? t.laps : [];
+  const pill = (k, v, l) => `<span class="pill ${String(f[k]) === String(v) ? 'active' : ''}" data-bd-set="${k}:${v}">${l || v}</span>`;
+  const leg = ['Fly', 'Back', 'Breast', 'Free'], inp = 'w-full bg-slate-100 rounded-lg px-1.5 py-2 text-sm text-center outline-none focus:ring-2 focus:ring-cyan-300 ring-rose-300';
+  const G = 'display:grid;grid-template-columns:4.2rem 1fr 5rem 3.4rem;gap:8px;align-items:center;';
+  const markRow = (m) => `<div style="${G}" class="px-3 py-1.5 border-b border-slate-100 ${m % 50 === 0 ? 'bg-slate-50' : ''}"><span class="text-sm ${m % 50 === 0 ? 'font-bold text-slate-800' : 'text-slate-600'}">${m} m</span><span class="mono text-sm text-slate-700 text-right" data-bd-out="m${m}"></span>${m === f.distance ? `<span class="mono text-sm text-center font-semibold" data-bd-out="final">${formatTime(secs)}</span>`
+    : `<input class="${inp}" inputmode="text" data-bd-mark="${m}" value="${a(f.marks[m])}" placeholder="clock" aria-label="Clock at ${m} m">`}<span class="mono text-[13px] text-right" data-bd-out="d${m}"></span></div>`;
+  const P = 'display:grid;grid-template-columns:1fr 3.2rem 3.2rem 3rem 3.6rem;gap:6px;align-items:center;';
+  const parts = bdParts(Object.fromEntries(bdMarks(f.distance).map((m) => [m, m])), f.distance);
+  const S = 'display:grid;grid-template-columns:3.4rem repeat(4,1fr);gap:6px;align-items:start;', rng = (x, n) => `${x[1].toFixed(n)}\u2013${x[2].toFixed(n)}`;
+  const box = (i, k, r, n) => { const o = f.laps[i] || {}; return `<div><input class="${inp}" inputmode="decimal" data-bd-lap="${i}:${k}" value="${a(o[k])}" placeholder="${r[0].toFixed(n)}" aria-label="${k} lap ${i + 1}"><div class="text-[11px] text-muted text-center mt-0.5 mono">${rng(r, n)}</div></div>`; };
+  return `
+    <div class="statusbar"></div>
+    ${screenHeader({ title: 'Race breakdown', sub: 'Long course \u00b7 start, turns, swimming, finish', cls: 'bg-white' })}
+    <div class="scrollable px-5 py-4 space-y-5 bg-slate-50">
+      <div class="bg-white border border-slate-200 rounded-2xl p-4">
+        <div class="label-cap mb-2">Swimmer</div>
+        <div><input data-toolname data-form="bd" value="${a(f.name)}" placeholder="Swimmer name" class="w-full bg-slate-100 rounded-xl px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-cyan-300" /></div>
+        ${races.length ? `<select class="w-full mt-2 min-h-[44px] rounded-xl border border-slate-300 bg-white px-3 text-[15px] text-slate-800" data-bd-race aria-label="Use a saved race"><option value="">Use a saved race\u2026</option>${races.map((x) => `<option value="${a(x.r.id)}" ${f.raceId === x.r.id ? 'selected' : ''}>${x.r.distance} ${x.r.stroke} ${formatTime(x.t)} \u00b7 ${x.tag}${x.r.date ? ' \u00b7 ' + niceDate(x.r.date) : ''}</option>`).join('')}</select>`
+          : f.sid ? '<div class="text-[12px] text-muted mt-2">No long-course 50, 100 or 200 saved for this swimmer. Type the time below.</div>' : ''}
+      </div>
+      <div class="space-y-3">
+        <div class="flex gap-2 flex-wrap">${[50, 100, 200].map((d) => pill('distance', d, d + ' m')).join('')}</div>
+        <div class="flex gap-2 flex-wrap">${['Free', 'Back', 'Breast', 'Fly', 'IM'].filter((x) => x !== 'IM' || f.distance === 200).map((x) => pill('stroke', x)).join('')}</div>
+        <div class="flex gap-2 flex-wrap">${pill('sex', 'M', 'Men')}${pill('sex', 'F', 'Women')}</div>
+      </div>
+      <div><div class="label-cap mb-2">Final time</div>
+        <div class="bg-gradient-to-br from-cyan-50 to-white border-2 border-cyan-200 rounded-2xl px-4 py-5 focus-within:border-cyan-500 transition"><div class="flex items-end justify-center gap-1">
+          <div class="text-center"><input data-bmin inputmode="numeric" maxlength="2" value="${Math.floor(secs / 60)}" class="time-seg" aria-label="Minutes" /><div class="time-seg-label">min</div></div><div class="time-seg-sep">:</div>
+          <div class="text-center"><input data-bsec inputmode="numeric" maxlength="2" value="${String(Math.floor(secs % 60 + 1e-6)).padStart(2, '0')}" class="time-seg" aria-label="Seconds" /><div class="time-seg-label">sec</div></div><div class="time-seg-sep">.</div>
+          <div class="text-center"><input data-bhh inputmode="numeric" maxlength="2" value="${String(Math.round((secs - Math.floor(secs + 1e-6)) * 100)).padStart(2, '0')}" class="time-seg" aria-label="Hundredths" /><div class="time-seg-label">hund.</div></div>
+        </div></div></div>
+      <div data-bd-empty class="bg-white border border-dashed border-slate-200 rounded-2xl p-6 text-center text-sm text-muted">Pick a saved race or type a final time.</div>
+      <div data-bd class="space-y-4 hidden">
+        <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden"><div class="px-3 pt-3 pb-1 text-sm font-semibold text-slate-800">Clock at each mark</div>
+          <div class="px-3 pb-2 text-[12px] text-muted leading-snug">Type the race clock when the head passes the mark, for example 28.4 or 1:02.3. Leave out what you do not have.</div>
+          <div style="${G}" class="px-3 pb-1 label-cap text-muted"><span>Mark</span><span class="text-right">Ideal</span><span class="text-center">You</span><span class="text-right">\u0394</span></div>${bdMarks(f.distance).map(markRow).join('')}
+          <div class="px-3 py-2 text-[11px] text-muted leading-snug">Ideal = how the Paris 2024 and Fukuoka 2023 finalists swim this time. \u0394 is for the stretch since your last mark.</div></div>
+        <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+          <div class="px-4 pt-3.5 pb-2 text-[14px] text-slate-800 leading-snug" data-bd-out="head"></div>
+          <div style="${P}" class="px-4 pb-1 label-cap text-muted"><span></span><span class="text-right">Ideal</span><span class="text-right">You</span><span class="text-right">\u0394</span><span></span></div>
+          ${parts.map((p, i) => `<div style="${P}" class="px-4 py-2 border-t border-slate-100"><span><span class="block text-sm font-semibold text-slate-800">${p.label}</span><span class="block text-[11px] text-muted">${p.sub}</span></span><span class="mono text-sm text-right text-slate-500" data-bd-out="pr${i}"></span><span class="mono text-sm text-right font-semibold" data-bd-out="py${i}"></span><span class="mono text-[13px] text-right" data-bd-out="pd${i}"></span><span class="text-right" data-bd-out="pl${i}"></span></div>`).join('')}
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4"><div class="flex items-center justify-between gap-3 mb-2"><span class="text-sm font-semibold text-slate-800">Next goal</span><input class="w-28 bg-slate-100 rounded-lg px-2 py-2 text-sm text-center outline-none focus:ring-2 focus:ring-cyan-300" inputmode="text" data-bd-goal value="${a(f.goal)}" placeholder="${secs ? formatTime(Math.floor(secs * 98.5) / 100) : 'goal'}" aria-label="Goal time"></div><div data-bd-goalbox></div></div>
+        <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden"><div class="px-3 pt-3 pb-1 text-sm font-semibold text-slate-800">Strokes</div>
+          <div style="${S}" class="px-3 pb-1 label-cap text-muted"><span></span><span class="text-center">Count</span><span class="text-center">Rate</span><span class="text-center">Breakout</span><span class="text-center">m/cycle</span></div>
+          ${laps.map((l, i) => `<div style="${S}" class="px-3 py-2 border-t border-slate-100"><span class="text-[13px] font-semibold text-slate-700 pt-2">${f.stroke === 'IM' ? leg[i] : `${i * 50}\u2013${i * 50 + 50}`}</span>${box(i, 'sc', l.sc, 0)}${box(i, 'sr', l.sr, 0)}${box(i, 'bo', l.bo, 1)}<div><div class="mono text-sm text-center py-2" data-bd-out="dps${i}"></div><div class="text-[11px] text-muted text-center mt-0.5 mono">${rng(l.dps, 2)}</div></div></div>`).join('')}
+          <div class="px-3 py-2 text-[11px] text-muted leading-snug">Breakout in metres. Under each box: the middle half of ${t ? t.n : 16} finalists, at their own speed. Count is arm strokes for free and back. m / cycle needs the 15 m and 45 m clock and the rate.</div></div>
+        <div class="bg-cyan-50 border border-cyan-200 rounded-2xl px-4 py-3 text-[13px] text-cyan-900 leading-snug">${f.distance === 50 ? 'Between the French and the world finalists of 2023\u201324, the start made 36% of the gap in the 50s but is 24% of the race.' : f.distance === 100 ? 'Between the French and the world finalists of 2023\u201324, the start and the turn made 51% of the gap in the 100s but are 31% of the race.' : 'Between the French and the world finalists of 2023\u201324, the start and the turns made 54% of the gap in the 200s but are 35% of the race.'}</div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4"><div class="label-cap mb-2">Date</div><input type="date" data-bd-date value="${a(f.date)}" class="w-full bg-slate-100 rounded-xl px-3 py-2.5 text-sm outline-none" />
+          <button class="w-full mt-3 px-4 py-3 bg-cyan-600 text-white rounded-xl text-sm font-semibold hover:bg-cyan-700 active:scale-[0.99] transition" data-action="bd-save">${f.savedId ? 'Update' : 'Save to ' + (f.name ? esc(f.name) : 'a swimmer')}</button></div>
+      </div>
+    </div>`;
+}
+
+function fiftyStrokesHtml(f) {
+  const L = lcmParts[50][f.stroke][f.sex === 'M' ? 'M' : 'F'].laps[0], v = (x, n) => `<span class="mono font-semibold text-slate-700">${x[0].toFixed(n)}</span> <span class="text-faint">(${x[1].toFixed(n)}\u2013${x[2].toFixed(n)})</span>`;
+  return `<br>Strokes ${v(L.sc, 0)} \u00b7 breakout ${v(L.bo, 1)} m \u00b7 ${v(L.dps, 2)} m per cycle`;
+}
 function renderOtherTools() {
   const tool = (action, title, sub, glyph) => `
     <button class="w-full bg-white border border-slate-200 rounded-2xl px-4 py-3.5 text-left hover:border-cyan-300 hover:bg-cyan-50/40 active:scale-[0.99] transition shadow-sm flex items-center justify-between gap-3" data-action="${action}">
@@ -6331,7 +6899,9 @@ function renderOtherTools() {
         ${PUBLIC_BUILD ? '' : `
         ${tool('converter', 'Course converter', 'Convert a time between SCY, SCM &amp; LCM', '⇄')}
         ${tool('adjacent', 'Adjacent events', 'Predict the next event up &amp; down from your main', '↕')}
+        ${tool('breakdown', 'Race breakdown', 'Start, turns, swimming and finish of a long-course race', '◔')}
         ${tool('fifty-splits', '50 m LCM splits', 'Sub-splits, checkpoints &amp; stroke rate', '½')}
+        ${tool('swim-like', 'Who do you swim like?', 'World finalists who race the same way', '≈')}
         ${tool('efficiency', 'Efficiency test', 'Stroke Index from a 15 m pure swim', '◇')}`}
       </div>
     </div>`;
@@ -6440,6 +7010,7 @@ const TSPL_BASIS = (b) => b === 'recent' ? 'most recent'
      ? ((GOAL_TERMS.find((t) => t.k === String(b).slice(2)) || {}).label || 'goal').toLowerCase()
      : 'best time'));
 function trainingRows(pool, distance, basis) {
+  const goalsOn = SWIMMER || (FULL && state.view === 'training-splits');
   const byKey = {};
   state.saved.forEach((s) => {
     if (s.kind !== 'race' || !s.sid) return;
@@ -6457,7 +7028,7 @@ function trainingRows(pool, distance, basis) {
       const k = tg.sid + '|' + tg.stroke;
       if (!byKey[k]) byKey[k] = [];
     });
-    if (SWIMMER) goalsAt(pool, distance).forEach((g) => {
+    if (goalsOn) goalsAt(pool, distance).forEach((g) => {
       const k = g.sid + '|' + g.stroke;
       if (!byKey[k]) byKey[k] = [];
     });
@@ -6470,7 +7041,7 @@ function trainingRows(pool, distance, basis) {
       : list.reduce((m, x) => (x.t < m.t ? x : m), list[0])) : null;
     // The coach build has no goals, so `target` there still means the isTarget plan.
     const tg = !isGoalBasis(basis) ? null
-      : (SWIMMER ? (goalPaceFor(sid, stroke, pool, distance, basis) || targetFor(sid, stroke, pool, distance))
+      : (goalsOn ? (goalPaceFor(sid, stroke, pool, distance, basis) || targetFor(sid, stroke, pool, distance))
                  : targetFor(sid, stroke, pool, distance));
     // No goal for this event: fall back to their best time and FLAG it, so the sheet never
     // silently mixes a goal pace with a best-time pace.
@@ -6481,7 +7052,7 @@ function trainingRows(pool, distance, basis) {
     const p = predict(stroke, sex, pool, distance, total);
     return {
       sid, stroke, sex, fellBack, term: (tg && tg.term) || null,
-      other: SWIMMER && String(basis).indexOf('g:') === 0 && !!tg && tg.term !== String(basis).slice(2) && String(basis) !== 'g:season',
+      other: goalsOn && String(basis).indexOf('g:') === 0 && !!tg && tg.term !== String(basis).slice(2) && String(basis) !== 'g:season',
       team: swimmerTeam(sid),
       name: swimmerName(sid) || (tg && tg.name) || (pick && pick.race.name) || '—',
       total, date: tg ? '' : (pick ? pick.race.date || '' : ''),
@@ -6580,18 +7151,26 @@ function tpAllCells(segs, stroke, pool, distance, splits, sex) {
   }
   // 100 long course: two 50s. No race data for a 25 inside it, so none is offered.
   if (distance === 100 && segs.length === 2 && stroke !== 'IM') {
+    const L = FULL ? lcmShares(stroke, sex, 100) : null;      // measured at 25 m by the race analysts (v93)
+    if (L) {
+      const a = t[0] * L[0], c = t[1] * L[1];
+      return [C('1st 25', a, 'q1', false), C('1st 50', t[0], 'h1'), C('2nd 25', t[0] - a, 'q2', false), C('Last 50', t[1], 'h2'), C('3rd 25', c, 'q3', false), C('Last 25', t[1] - c, 'qL', false),
+        C('1st 75', t[0] + c, 't1', false), C('Last 75', t[0] - a + t[1], 'tL', false), C('25\u201375', t[0] - a + c, 'mid50', false)];
+    }
     return [C('1st 50', t[0], 'h1'), C('Last 50', t[1], 'h2')];
   }
   if (distance === 200 && segs.length === 4) {
     const IM = stroke === 'IM';
-    const lap = pool === 'SCM' && scm200Lap25[stroke] && scm200Lap25[stroke][sex];
+    const lcm = FULL && pool === 'LCM' ? lcmShares(stroke, sex, 200) : null;
+    const lap = pool === 'SCM' ? scm200Lap25[stroke] && scm200Lap25[stroke][sex] : lcm ? { f: lcm } : null;
     // Short course: split each 50 into its two 25s with the race-derived share for that 50.
     if (lap) {
       const f = lap.f;
       const q1 = t.map((x, i) => x * f[i]);              // first 25 of each 50
       const q2 = t.map((x, i) => x - q1[i]);             // second 25 of each 50
+      const quiet = (cells) => (lcm ? cells.map((c) => (c.k.some((k) => /^(q|t1|mid)/.test(k)) ? Object.assign({}, c, { def: false }) : c)) : cells);
       if (IM) {
-        return [
+        return quiet([
           C('1st 25', q1[0], 'q1'),
           C('Fly 50', t[0], 'h1'), C('Fly 2nd 25', q2[0], 'q2'),
           C('Back 50', t[1], 'h2'), C('Bk 2nd 25', q2[1], 'q2'),
@@ -6601,9 +7180,9 @@ function tpAllCells(segs, stroke, pool, distance, splits, sex) {
           C('1st 125', t[0] + t[1] + q1[2], 'f125', false), C('1st 150', t[0] + t[1] + t[2], 'f150', false),
           C('Fly+Bk 100', t[0] + t[1], ['c1', 'imp']), C('Bk+Br 100', t[1] + t[2], 'imp'),
           C('Br+Fr 100', t[2] + t[3], ['cL', 'imp']),
-        ];
+        ]);
       }
-      return [
+      return quiet([
         C('1st 25', q1[0], 'q1'), C('1st 50', t[0], 'h1'),
         C('2nd 25', q2[0], 'q2'), C('2nd 50', t[1], 'h2'),
         C('3rd 50', t[2], 'h3', false),
@@ -6613,7 +7192,7 @@ function tpAllCells(segs, stroke, pool, distance, splits, sex) {
         C('1st 125', t[0] + t[1] + q1[2], 'f125', false), C('1st 150', t[0] + t[1] + t[2], 'f150', false),
         C('25–125', q2[0] + t[1] + q1[2], 'mid'),     // the 100 that starts at the first wall
         C('Last 100', t[2] + t[3], 'cL'),
-      ];
+      ]);
     }
     // Long course (or no share table): races are timed every 50 m, so there is no race data
     // for a 25 inside a 200 and none is invented. 50s and 100s only.
@@ -6722,10 +7301,7 @@ function tpBasisHead(basis) {
 // Loaded on demand, never at start-up: ~380 KB that most sessions never need. Resolves
 // immediately once they're in memory, and the service worker caches them for offline use
 // after the first successful download.
-const TP_PDF_LIBS = [
-  'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
-  'https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js',
-];
+const TP_PDF_LIBS = ['jspdf.min.js', 'jspdf-autotable.min.js'];   // our own copies, beside this page (v92)
 function tpPdfReady() {
   return !!(window.jspdf && window.jspdf.jsPDF && window.jspdf.jsPDF.API && window.jspdf.jsPDF.API.autoTable);
 }
@@ -7861,7 +8437,8 @@ function goalEvents(sid) {
   return Object.values(by).sort((a, b) => a.distance - b.distance
     || (ord[a.stroke] ?? 9) - (ord[b.stroke] ?? 9) || String(a.pool).localeCompare(String(b.pool)));
 }
-function goalEventFor(key) { return goalEvents(selfSid()).find((e) => e.key === key) || null; }
+function goalSid() { return SWIMMER ? selfSid() : state.savedSid; }
+function goalEventFor(key) { return goalEvents(goalSid()).find((e) => e.key === key) || null; }
 // How many of the three terms this event has a time for — drives the dot on its chip.
 function goalCount(sid, ev) {
   const rec = state.saved.find((s) => s.kind === 'goal' && s.sid === sid
@@ -7901,14 +8478,14 @@ function goalOf(rec, term, ev) {
                 setDate: stored.setDate || '', skill: stored.skill || '', know: stored.know || '',
                 fromTarget: false };
   if (term === goalTargetTerm(rec) && ev) {
-    const t = targetFor(rec ? rec.sid : selfSid(), ev.stroke, ev.pool, ev.distance);
+    const t = targetFor(rec ? rec.sid : goalSid(), ev.stroke, ev.pool, ev.distance);
     if (t && t.targetSeconds > 0) { out.sec = t.targetSeconds; out.fromTarget = true; }
   }
   return out;
 }
 function goalStoredSec(evKey, term) {
   const ev = goalEventFor(evKey); if (!ev) return 0;
-  return goalOf(goalRec(selfSid(), ev), term, ev).sec;
+  return goalOf(goalRec(goalSid(), ev), term, ev).sec;
 }
 
 // 0% is 5% slower than the goal; 100% is the goal itself. A fixed span, so a bar means the
@@ -7936,7 +8513,7 @@ function goalSave() {
     if (!confirm(formatTime(sec) + ' is not faster than your best (' + formatTime(ev.best) + ').\n\nOK = save it anyway\nCancel = go back')) return;
   }
   const term = state.goalForm.term;
-  const rec = goalRec(selfSid(), ev, true);
+  const rec = goalRec(goalSid(), ev, true);
   const g = (rec.goals[term] = rec.goals[term] || {});
   g.sec = sec;
   g.base = ev.best;                       // the starting point the bar is measured from
@@ -7945,7 +8522,7 @@ function goalSave() {
   // Whichever term holds the training target IS the target time. Write it through so
   // Training splits agrees.
   if (term === goalTargetTerm(rec)) {
-    const sid = selfSid();
+    const sid = goalSid();
     state.saved.forEach((x) => {
       if (isPlan(x) && x.sid === sid && x.stroke === ev.stroke && x.pool === ev.pool && x.distance === ev.distance) x.isTarget = false;
     });
@@ -7963,12 +8540,12 @@ function goalSave() {
 
 function goalClear() {
   const ev = goalEventFor(state.goalForm.ev); if (!ev) return;
-  const rec = goalRec(selfSid(), ev); if (!rec) return;
+  const rec = goalRec(goalSid(), ev); if (!rec) return;
   const term = state.goalForm.term;
   if (!confirm('Clear this goal? The technique skill on it goes too.')) return;
   delete rec.goals[term];
   if (term === goalTargetTerm(rec)) {
-    const sid = selfSid();
+    const sid = goalSid();
     state.saved.forEach((x) => {
       if (isPlan(x) && x.sid === sid && x.stroke === ev.stroke && x.pool === ev.pool && x.distance === ev.distance) x.isTarget = false;
     });
@@ -7981,7 +8558,7 @@ function goalClear() {
 // The point is one skill at a time, not a list of everything ever attempted.
 function goalAchieved() {
   const ev = goalEventFor(state.goalForm.ev); if (!ev) return;
-  const rec = goalRec(selfSid(), ev); if (!rec) return;
+  const rec = goalRec(goalSid(), ev); if (!rec) return;
   const term = state.goalForm.term;
   const g = rec.goals[term];
   if (!g || !String(g.skill || '').trim()) { showToast('Write the technique skill first'); return; }
@@ -8157,13 +8734,13 @@ function goalEditorHtml(ev, rec) {
 }
 
 function renderGoals() {
-  const sid = selfSid();
+  const sid = goalSid();
   const f = state.goalForm;
   const evs = goalEvents(sid);
   if (f.ev && !evs.some((e) => e.key === f.ev)) f.ev = null;
   const ev = evs.find((e) => e.key === f.ev) || null;
   const rec = ev ? goalRec(sid, ev) : null;
-  const who = selfName() || '';
+  const who = SWIMMER ? (selfName() || '') : swimmerName(sid);
   const escA = (s) => String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
   const chip = (on) => `px-3 py-2 rounded-xl text-xs font-semibold border transition ${on
     ? 'bg-cyan-600 text-white border-cyan-600'
@@ -8187,13 +8764,13 @@ function renderGoals() {
   return `
     <div class="statusbar"></div>
     ${screenHeader({
-      title: 'My goals',
+      title: SWIMMER ? 'My goals' : 'Goals',
       sub: `${who ? who + ' · ' : ''}${ev ? ev.label : (evs.length ? 'pick an event' : 'no races yet')}`,
       cls: 'bg-white',
     })}
     <div class="scrollable bg-slate-50">
       ${evs.length ? `<div class="px-5 py-4 bg-white border-b border-slate-100">
-        <div class="label-cap mb-1.5">Your event</div>
+        <div class="label-cap mb-1.5">${SWIMMER ? 'Your event' : 'Event'}</div>
         <div class="flex flex-wrap gap-1.5">${evs.map((e) => {
           const n = goalCount(sid, e);
           return `<button class="${chip(e.key === f.ev)}" data-goal-ev="${escA(e.key)}">${e.label}${n
@@ -9633,7 +10210,7 @@ function renderRaceAnalysis() {
       <div class="bg-cyan-50 border border-cyan-100 rounded-2xl p-4 text-center">
         <div class="label-cap text-muted">Time swum</div>
         <div class="hero-time text-3xl mt-1 text-cyan-900">${formatTime(c.actualTotal)}</div>
-        <div class="text-[12px] text-muted mt-1 leading-snug" data-race-where>${esc([meetLabel(race), race.date ? niceDate(race.date) : ''].filter(Boolean).join(' \u00b7 '))}</div>
+        <div class="text-[12px] text-muted mt-1 leading-snug" data-race-where>${esc([meetLabel(race), race.date ? niceDate(race.date) : '', !SWIMMER && race.from ? 'sent by the swimmer' : ''].filter(Boolean).join(' \u00b7 '))}</div>
         ${mismatch != null ? `<div class="text-[11px] text-amber-700 mt-1.5">Splits add up to ${formatTime(c.splitSum)} (${mismatch >= 0 ? '+' : ''}${mismatch.toFixed(2)}). The official time is the one that counts.</div>` : ''}${newsLine}
       </div>
     </div>
@@ -9647,9 +10224,10 @@ function renderRaceAnalysis() {
       <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">${head}${splitRows}<div class="px-3 pt-1 pb-2.5 text-[11px] text-muted leading-snug">Ideal = how finalists pace this time. \u0394 = the difference.</div></div>
       ${(sr.first25 > 0 || sr.second25 > 0 || sr.last15 > 0 || expL) ? `<div class="bg-white rounded-2xl border border-slate-200 p-4"><div class="label-cap text-muted mb-1">Stroke rate</div><div class="text-sm text-slate-700">${[sr.first25 > 0 ? `1st 25 <span class="mono font-semibold">${sr.first25}</span>` : '', sr.second25 > 0 ? `2nd 25 <span class="mono font-semibold">${sr.second25}</span>` : '', sr.last15 > 0 ? `last 15 m <span class="mono font-semibold ${expL && parseFloat(sr.last15) < expL * 0.95 ? 'text-rose-600' : ''}">${sr.last15}</span>${expL ? ` <span class="text-xs text-muted">(expected ~${expL.toFixed(1)})</span>` : ''}` : (expL ? `expected last 15 m ≈ <span class="mono font-semibold">${expL.toFixed(1)}</span>` : '')].filter(Boolean).join(' · ')}${expL && sr.last15 > 0 && parseFloat(sr.last15) < expL * 0.95 ? `<div class="text-xs text-rose-600 mt-1">Rate faded more than the elite pattern (−5%+) — finishing tempo collapsed.</div>` : ''}</div></div>` : ''}
       ${race.notes ? `<div class="bg-white rounded-2xl border border-slate-200 p-4"><div class="label-cap text-muted mb-1">Notes</div><div class="text-sm text-slate-700 leading-relaxed" style="white-space:pre-wrap;">${(race.notes || '').replace(/</g, '&lt;')}</div></div>` : ''}
+      ${FULL && race.pool === 'LCM' && race.sid && race.distance <= 200 ? '<button class="w-full bg-white border border-cyan-300 text-cyan-800 rounded-xl py-3 text-sm font-semibold hover:bg-cyan-50/40 active:scale-[0.99] transition" data-action="race-breakdown">Break it down: start, turns, swimming</button>' : ''}
       ${cmpButtons}
       ${bestCard}
-      ${SWIMMER ? reflectSectionsHtml() : ''}
+      ${SWIMMER || (FULL && race.sid && race.sid === meSid()) ? reflectSectionsHtml() : ''}
     </div>
   `;
 }
@@ -10057,6 +10635,8 @@ document.addEventListener('click', (e) => {
         } else if (entry.kind === 'convert') {
           state.convForm = { stroke: entry.stroke, sex: entry.sex, distance: entry.distance, from: entry.from, seconds: entry.seconds, name: entry.name, sid: entry.sid };
           navigate('converter', { reviewId: entry.id });
+        } else if (entry.kind === 'parts') {
+          if (FULL) bdOpen(entry);
         } else if (entry.kind === 'fifty') {
           state.fiftyForm = { stroke: entry.stroke, sex: entry.sex, seconds: entry.seconds, name: entry.name, sid: entry.sid, best: { ...(entry.best || {}) }, sr: { ...(entry.sr || {}) }, sc: { ...(entry.sc || {}) }, date: entry.date || '' };
           navigate('fifty', { reviewId: entry.id });
@@ -10160,7 +10740,9 @@ document.addEventListener('click', (e) => {
     const fexp = e.target.closest('[data-fifty-expand]');
     if (fexp) { const k = fexp.getAttribute('data-fifty-expand'); state.fiftyOpen[k] = !state.fiftyOpen[k]; render(); return; }
     const fstroke = e.target.closest('[data-fstroke]');
-    if (fstroke) { state.fiftyForm.stroke = fstroke.getAttribute('data-fstroke'); render(); return; }
+    if (fstroke) { fiftyStroke(fstroke.getAttribute('data-fstroke')); return; }
+    const bds = e.target.closest('[data-bd-set]');
+    if (bds) { const [k, v] = bds.getAttribute('data-bd-set').split(':'); bdSet(k, k === 'distance' ? +v : v); return; }
     const fsex = e.target.closest('[data-fsex]');
     if (fsex) { state.fiftyForm.sex = fsex.getAttribute('data-fsex'); render(); return; }
     // Adjacent-events selectors
@@ -10376,6 +10958,7 @@ function handleAction(action, el) {
     case 'clear-search': state.search = ''; render(); break;
     case 'backup-json': exportBackupJson(); break;
     case 'import-json': triggerImport(); break;
+    case 'share-coach': shareStart(); break;
     case 'import-times-csv': navigate('import-menu'); break;
     case 'import-menu-season': navigate('import-season'); break;
     case 'import-menu-meet': state.meetImport = null; navigate('import-meet'); break;
@@ -10390,8 +10973,12 @@ function handleAction(action, el) {
     case 'import-season-pick': triggerImportCsv(); break;
     case 'import-times-confirm': doImportTimes(); break;
     case 'converter': navigate('converter'); break;
+    case 'breakdown': if (!FULL) break; if (!bdDraft()) { const me = meSid(); state.bdForm = bdBlank(me && swimmerName(me) ? { sid: me, name: swimmerName(me), sex: swimmerSex(me) } : null); } navigate('breakdown'); break;
+    case 'add-breakdown': if (!FULL) break; { const sid = state.savedSid, r = bdRaces(sid).filter((x) => x.tag === 'best')[0]; state.bdForm = bdBlank({ name: swimmerName(sid), sid, sex: swimmerSex(sid), stroke: r ? r.r.stroke : 'Free' }); navigate('breakdown'); } break;
+    case 'race-breakdown': if (FULL && state.race) bdFromRace(state.race); break;
+    case 'bd-save': if (FULL) bdSave(); break;
     case 'efficiency': navigate('efficiency'); break;
-    case 'fifty-splits': navigate('fifty'); break;
+    case 'fifty-splits': if (!fiftyTyped(state.fiftyForm) && !state.fiftyForm.seconds) fiftyDraftOpen(); navigate('fifty'); break;
     case 'adjacent': navigate('adjacent'); break;
     case 'trends': navigate('trends'); break;
     case 'progress': navigate('progress'); break;
@@ -10416,15 +11003,8 @@ function handleAction(action, el) {
       showToast(`${upd ? 'Updated' : 'Saved'} ${c.name.trim()} · conversion`);
       break;
     }
-    case 'save-fifty': {
-      const f = state.fiftyForm;
-      if (!(f.name || '').trim()) { showToast('Add a swimmer name to save'); break; }
-      if (!f.seconds) { showToast('Enter a time first'); break; }
-      const upd = upsertSaved({ id: 'ff' + Date.now().toString(36), sid: resolveSid(f), kind: 'fifty', name: f.name.trim(),
-        stroke: f.stroke, sex: f.sex, distance: 50, seconds: f.seconds, best: { ...(f.best || {}) }, sr: { ...(f.sr || {}) }, sc: { ...(f.sc || {}) }, date: f.date || new Date().toISOString().slice(0, 10) });
-      showToast(`${upd ? 'Updated' : 'Saved'} ${f.name.trim()} · 50 m`);
-      break;
-    }
+    case 'save-fifty': saveFifty(); break;
+    case 'fifty-next': fiftyClear(); render(); break;
     case 'save-eff': {
       const f = state.effForm;
       if (!(f.name || '').trim()) { showToast('Add a swimmer name to save'); break; }
@@ -10476,7 +11056,7 @@ function handleAction(action, el) {
     case 'add-fifty': {
       const sid = state.savedSid; const evs = entriesOf(sid); const last = evs[evs.length - 1];
       state.fiftyForm = { stroke: 'Free', sex: last ? last.sex : 'M', seconds: 0, name: swimmerName(sid), sid, best: {}, sr: {}, sc: {}, date: '' };
-      navigate('fifty'); break;
+      fiftyDraftOpen(sid); navigate('fifty'); break;
     }
     case 'add-eff': {
       const sid = state.savedSid; const evs = entriesOf(sid); const last = evs[evs.length - 1];
@@ -10654,11 +11234,12 @@ function handleAction(action, el) {
     case 'rec-sw-toggle': state.recSwOpen = !state.recSwOpen; render(); break;
     case 'training-splits': navigate('training-splits'); break;
     case 'goals': navigate('goals'); break;
+    case 'this-is-me': try { localStorage.setItem(ME_KEY, meSid() === state.savedSid ? 'none' : state.savedSid); } catch (e) {} render(); break;
     case 'goal-save': goalSave(); break;
     case 'goal-clear': goalClear(); break;
     case 'goal-achieved': goalAchieved(); break;
     case 'swim-like': {
-      if (!SWIMMER) break;                 // swimmers only since v89
+      if (!SWIMMER && !FULL) break;        // not in the coach app since v89
       // From a swimmer's page the swimmer is obvious; from the main page it is not, and a
       // savedSid left over from an earlier screen is not an answer.
       const from = SWIMMER ? selfSid() : (state.view === 'saved-swimmer' ? state.savedSid : null);

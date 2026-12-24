@@ -1,10 +1,13 @@
 // BUMP THIS ON EVERY UPLOAD. The activate handler deletes every cache whose name differs,
 // so changing the number is what forces an already-installed PWA to drop the old build.
 // Without a bump, a phone can keep serving the previous version for days.
-const CACHE = 'split-compass-v91';
-const CORE = ['./index.html', './coach.html', './swimmer.html', './manifest.webmanifest', './manifest-start.webmanifest', './manifest-swimmer.webmanifest', './icon-192.png', './icon-512.png'];
+const CACHE = 'split-compass-v93';
+// Each file is saved on its own: OPTIONAL in effect, so one missing upload cannot break offline use.
+const CORE = ['./index.html', './coach.html', './swimmer.html', './privacy.html', './support.html',
+  './manifest.webmanifest', './manifest-start.webmanifest', './manifest-swimmer.webmanifest', './icon-192.png', './icon-512.png',
+  './font-inter.woff2', './font-mono.woff2', './jspdf.min.js', './jspdf-autotable.min.js'];
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()).catch(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => Promise.all(CORE.map((u) => c.add(new Request(u, { cache: 'reload' })).catch(() => {})))).then(() => self.skipWaiting()).catch(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.map((k) => (k === CACHE ? null : caches.delete(k))))).then(() => self.clients.claim()));
@@ -29,7 +32,7 @@ self.addEventListener('fetch', (e) => {
   } else {
     // Static assets (fonts, icons, the PDF tool): cache-first.
     e.respondWith(caches.match(req).then((h) => h || fetch(req).then((res) => {
-      try { const c = res.clone(); caches.open(CACHE).then((x) => x.put(req, c)); } catch (_) {}
+      try { if (res && res.ok) { const c = res.clone(); caches.open(CACHE).then((x) => x.put(req, c)); } } catch (_) {}
       return res;
     }).catch(() => h)));
   }

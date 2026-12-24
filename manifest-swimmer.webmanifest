@@ -1,5 +1,6 @@
 {
-  "name": "Split Compass \u2014 for swimmers",
+  "id": "/swimmer.html",
+  "name": "Split Compass — for swimmers",
   "short_name": "Split Compass",
   "description": "Record your races and splits, and set target times.",
   "start_url": "swimmer.html",
@@ -7,7 +8,7 @@
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#f1f5f9",
-  "theme_color": "#0891b2",
+  "theme_color": "#0e7490",
   "icons": [
     {
       "src": "icon-192.png",
@@ -27,5 +28,10 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "lang": "en",
+  "dir": "ltr",
+  "categories": [
+    "sports"
   ]
 }
