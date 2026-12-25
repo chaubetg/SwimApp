@@ -1,7 +1,7 @@
 // BUMP THIS ON EVERY UPLOAD. The activate handler deletes every cache whose name differs,
 // so changing the number is what forces an already-installed PWA to drop the old build.
 // Without a bump, a phone can keep serving the previous version for days.
-const CACHE = 'split-compass-v93';
+const CACHE = 'split-compass-v95';
 // Each file is saved on its own: OPTIONAL in effect, so one missing upload cannot break offline use.
 const CORE = ['./index.html', './coach.html', './swimmer.html', './privacy.html', './support.html',
   './manifest.webmanifest', './manifest-start.webmanifest', './manifest-swimmer.webmanifest', './icon-192.png', './icon-512.png',
